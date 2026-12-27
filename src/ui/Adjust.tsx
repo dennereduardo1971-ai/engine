@@ -83,7 +83,7 @@ export function Adjust({ trackId, step, view, brush, panelRef, onBrush, onSelect
           <h3 className="sr">Toques</h3>
           <Lane trackId={trackId} view={view} perBeat={project.stepsPerBeat} soundId={track.soundId} swing={track.swing} hits={hits} selected={step} brush={brush} onSelect={onSelect} onEnd={finishHit} />
           <div className="field pane-wide">
-            <span className="field-label" id="art">{hit && step !== null ? `Toque do ${stepLabel(step, project.stepsPerBeat)}` : 'Próximas batidas. Escolha uma barra para ajustar o toque.'}</span>
+            <span className="field-label" id="art">{hit && step !== null ? `Toque do ${stepLabel(step, project.stepsPerBeat)}` : 'Próximas batidas'}</span>
             <div className="choice" role="group" aria-labelledby="art">
               <button type="button" aria-pressed={!hit && !brush} onClick={() => setArticulation(undefined)}>Automático</button>
               {sound?.articulations.map((a) => (
@@ -95,7 +95,7 @@ export function Adjust({ trackId, step, view, brush, panelRef, onBrush, onSelect
             </div>
           </div>
           {/* Sempre na tela, com ou sem batida escolhida: o painel não pode crescer embaixo do dedo. */}
-          <Fader label="Força" disabled={!hit} value={hit?.velocity ?? 0.8} min={0.05} max={1} step={0.01} reset={0.8} text={hit ? percent(hit.velocity) : '–'} onChange={(velocity) => tune({ velocity }, 'forca')} onEnd={finishHit} />
+          <Fader label="Força" disabled={!hit} value={hit?.velocity ?? 0.8} min={0.05} max={1} step={0.01} reset={0.8} text={hit ? percent(hit.velocity) : 'escolha uma barra'} onChange={(velocity) => tune({ velocity }, 'forca')} onEnd={finishHit} />
           <Fader label="Microtempo" disabled={!hit} value={hit?.offset ?? 0} min={-0.5} max={0.5} step={0.01} reset={0} text={hit ? millis((hit.offset ?? 0) * stepMs) : '–'} onChange={(offset) => tune({ offset }, 'micro')} onEnd={studio.endGesture} />
           <div className="field field-row">
             <span className="field-label" id="div">Subdivisão</span>

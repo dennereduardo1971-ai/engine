@@ -103,10 +103,12 @@ test('escolher uma batida no painel não encosta em mais nada', async ({ page })
   await open(page);
   await page.getByRole('button', { name: 'Ajustar Pandeiro' }).tap();
   const panel = page.getByRole('region', { name: 'Ajustar Pandeiro' });
-  const height = (await panel.boundingBox())!.height;
+  // Distância de cada botão até o topo do painel: a animação de entrada e a rolagem não contam.
+  const layout = () => panel.evaluate((el) => [...el.querySelectorAll<HTMLElement>('.pane-toques button, .pane-toques [role=slider]')].map((b) => b.offsetTop));
+  const before = await layout();
   await panel.locator('[data-lane="5"]').tap();
   await expect(panel.getByText('Toque do tempo 2, divisão 2')).toBeVisible();
-  expect((await panel.boundingBox())!.height).toBe(height);
+  expect(await layout()).toEqual(before);
   expect((await state(page)).undo).toBe(0);
   await panel.getByRole('button', { name: 'Tapa' }).tap();
   await panel.getByRole('button', { name: '3 toques no passo' }).tap();

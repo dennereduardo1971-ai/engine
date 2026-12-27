@@ -317,6 +317,8 @@ main[data-inline] .track-tools .tool:first-child { min-width: 104px; }
 
 .field { display: grid; gap: 6px; }
 .field-label { color: var(--soft); font-size: 15px; }
+/* Uma linha só: se quebrasse, os botões de baixo mudariam de lugar ao escolher uma batida. */
+.pane .field-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .choice { display: flex; flex-wrap: wrap; gap: 6px; }
 .choice button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 12px; border-radius: var(--r); background: var(--raised); }
 .choice button[aria-pressed='true'] { background: var(--text); color: var(--bg); font-weight: 600; }

@@ -1,36 +1,41 @@
 {
-  "name": "faisca",
-  "version": "0.0.0",
+  "name": "batuque-studio",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Engine de jogos 2D/3D para a familia criar jogos junto",
-  "license": "MIT",
-  "workspaces": [
-    "packages/*",
-    "apps/*"
-  ],
+  "description": "Estúdio de ritmo no navegador: bases de samba com instrumentos reais, edição por toque e controle fino de força, tempo e timbre",
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
-    "dev": "npm run dev --workspace @faisca/editor",
-    "playground": "npm run dev --workspace @faisca/playground",
-    "build": "npm run build --workspace @faisca/playground && npm run build --workspace @faisca/editor",
-    "preview": "npm run preview --workspace @faisca/editor",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "vitest run",
-    "verificar:tipos": "tsc --noEmit -p tsconfig.json",
-    "verificar": "npm run typecheck && vitest run --reporter dot",
-    "orcamento": "vitest run --reporter verbose packages/runtime/test/orcamento.test.ts",
-    "site": "node scripts/montar-site.mjs"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "arquivo-unico": "node scripts/arquivo-unico.mjs",
+    "lint": "eslint . --max-warnings 0",
+    "verificar:tipos": "tsc --noEmit",
+    "test": "vitest run --reporter dot",
+    "e2e": "playwright test",
+    "verificar": "npm run verificar:tipos && npm run lint && npm run test"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.0",
+    "@playwright/test": "1.63.0",
     "@types/node": "^22.20.1",
-    "@types/react": "^19.2.18",
-    "@types/react-dom": "^19.2.5",
-    "@vitejs/plugin-react": "^5.2.0",
-    "typescript": "^5.9.3",
-    "vite": "^7.1.7",
-    "vitest": "^3.2.4"
-  },
-  "engines": {
-    "node": ">=20.19"
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "fake-indexeddb": "^6.2.9",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   }
 }

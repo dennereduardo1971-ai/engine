@@ -1,469 +1,201 @@
-# Faísca — Plano da Engine
+> **Proposta 01, como foi entregue.** Depois dela a direção mudou: quem usa é um músico experiente, e o estúdio precisa de profundidade com operação simples. O que isso alterou está em [DECISOES.md](DECISOES.md), que vale quando os dois discordarem. A referência visual está em [referencia/Batuque.html](referencia/Batuque.html).
 
-> Uma engine de jogos 2D/3D feita para uma família criar jogos junto.
-> Documento vivo. Versão 1 do plano, fechada a partir de 20 rodadas de definição.
+# Batuque Studio
 
----
+Direção de produto, desenho de interface e engenharia • Proposta 01
 
-## 1. Visão
+**Primeiro resultado esperado** — Ele abre o estúdio, toca um samba, encontra o “tique-tique”, ouve esse som sozinho, muda a batida e salva uma versão dele. Tudo na mesma tela. O violão continua com ele.
 
-**Faísca** é uma engine de jogos onde:
+Use o BandLab como referência para as tarefas que ele já conhece. Compare o tempo e as dúvidas nas mesmas tarefas. A vantagem que queremos demonstrar é que ele consegue começar sem conhecer termos de produção musical.
 
-- **O pai programa pouco** — então blocos visuais e nós são a via principal, e o código é um escape opcional, nunca uma obrigação.
-- **A mãe cria sem código** — e consegue montar uma fase, colocar inimigos, escrever diálogos, fazer o menu e publicar o jogo, do começo ao fim, sozinha.
-- **O filho joga hoje e cria amanhã** — com um Modo Criança de botões grandes, ícones, narração por voz e nada que quebre o projeto.
-- **O jogo de referência é um Sonic 3D**: velocidade, momentum, loops, molas, rails e anéis. Esse é o gênero mais difícil que existe, e por isso ele é o coração da engine, não um extra.
+## 01 · A primeira tela
 
-Lema técnico: **60 fps num i5 com gráficos Intel integrados e 8 GB de RAM.** Se não roda ali, não entra.
+O projeto abre como “Meu samba”, com uma cópia editável de Samba de roda pronta para tocar. O navegador começa em silêncio. Sem cadastro, tutorial obrigatório ou pedido de microfone. Uma frase abaixo da grade ensina o gesto principal. Ela desaparece após a primeira edição e fica disponível em Ajuda.
 
----
+**Ordem de leitura** — Tocar → escolher a base → encontrar o instrumento → marcar batidas. O botão de tocar é o único elemento grande preenchido de verde. Salvar fica visível. Desfazer fica indisponível até a primeira alteração. Exportar, abrir, duplicar e ajuda ficam em Mais, com texto ao lado dos símbolos.
 
-## 2. Decisões fechadas
+Referência visual em Batuque.html, seção 01.
 
-### Produto
-| Assunto | Decisão |
+### Como cada ação funciona
+
+| Onde ele toca | O que acontece | Como voltar |
+|---|---|---|
+| Tocar | Começa no primeiro tempo. O botão vira Pausar e uma linha percorre a grade. | Pausar preserva a posição. Início volta ao primeiro tempo. |
+| Nome do som | Ouve uma batida de exemplo, mesmo com a faixa muda. | A prévia termina sozinha. |
+| Só este | O loop toca apenas essa faixa. Se estava parado, começa a tocar. | “Ouvir todos” restaura a combinação e o estado de reprodução anteriores. |
+| Alto-falante | Silencia a faixa, mantendo o volume e as marcações. | Tocar de novo reativa. |
+| Quadrado | Acende e toca uma amostra ao marcar com o transporte parado. Durante o loop, vale na próxima passagem. | Tocar de novo apaga. Desfazer recupera. |
+| Volume | Arrastar muda só aquela faixa. Mostrar percentual durante o ajuste. | Desfazer trata o arraste inteiro como uma ação. |
+| Adicionar som | Abre uma lista com busca, prévia e botão Adicionar. A faixa entra vazia e visível. | Fechar mantém tudo. Remover faixa permite desfazer. |
+| Nome da base | Ouve uma prévia temporária. “Usar em nova cópia” preserva a criação atual. | Cancelar restaura a posição e a mixagem. |
+| Salvar | Na primeira vez, sugere “Meu samba 01”. Depois confirma “Salvo neste aparelho”. | Mais → Meus projetos permite reabrir e duplicar. |
+
+## 02 · Direção visual e acessibilidade
+
+**Conceito** — Uma mesa de ritmo que se lê como uma lista. Cada linha responde a três perguntas. Qual é o som? Está tocando? Em que momento toca? Evitar uma segunda tela de mixer até o teste indicar necessidade.
+
+- Fundo grafite #111519, superfície #1C232A, texto #F5F7F8, secundário #BCC7CE. Botão principal #85F2B3 com texto escuro. Percussão grave em coral, marcação em amarelo e harmonia em lilás. Cada célula ligada também exibe um ponto. O cursor usa contorno branco.
+- Fonte do sistema, corpo de 16 px, títulos de 24 px, rótulos a partir de 14 px. Espaçamento em múltiplos de 4 px. Cantos de 12 px nos painéis e 8 px nos controles. Ícones simples acompanhados de palavras nas ações menos familiares. Evitar textura, medidores decorativos e animações contínuas quando parado.
+- **Computador** — Até 1200 px de largura útil. Nome, controles, volume e 16 casas alinhados por linha. Separar visualmente grupos de quatro. Cabeçalho de tempos fixo ao rolar. O painel de sons ocupa a lateral apenas enquanto aberto.
+- **Celular em pé** — Nome e controles acima das casas. Em 390 px, usar margens de 12 px, oito casas de 42 px com 4 px de intervalo e área vertical de 48 px. Mostrar “Tempos 1–2” e “Tempos 3–4”. Abaixo de 380 px, usar quatro casas por página e seletor de tempo 1 a 4. Nenhuma rolagem lateral da página. A página de edição fica fixa durante a reprodução. Um indicador mostra qual trecho está tocando. Transporte sempre acessível e respeitando a área segura.
+- A grade começa com quatro linhas. Volume no celular abre por “Ajustar” junto com Trocar som e Remover. A biblioteca sobe da parte inferior, com busca, Recentes, Percussão, Teclas, Baixo e Efeitos conforme houver conteúdo. Buscar “tique”, “chocalho” e “ganzá” deve encontrar a mesma família. Oferecer também uma madeira seca, pois a descrição do som é ambígua.
+- Teclado físico com setas para mover o foco e Enter para alternar. Espaço controla reprodução fora de campos e botões. Leitor de tela anuncia “Ganzá, tempo 2, divisão 3, ligado”. Usar botões com estado pressionado, foco visível, contraste WCAG AA, movimento reduzido e mensagens sem anunciar cada pulso.
+
+## 03 · Construção por versões
+
+Cada etapa termina com uma demonstração no aparelho dele. Os prazos são estimativas para uma pessoa desenvolvendo, com amostras já licenciadas e sem contar espera por feedback. Revisar depois do primeiro teste de áudio.
+
+### V0 • Descoberta e prova de som • 2 a 3 dias
+
+1. Pedir que ele mostre como cria uma base no BandLab. Anotar aparelho, navegador, fone, onde procura o som e termos que usa. Perguntar se prefere tocar pads ao vivo ou desenhar a batida. Não exigir acesso à conta.
+2. Mostrar dois desenhos com a mesma tarefa. Um traz a grade aberta, o outro traz uma lista com “Editar batida”. Escolher pelo número de tentativas e pela preferência dele. A grade aberta é a hipótese inicial.
+3. Construir uma prova local com surdo e duas opções de tique. Validar toque, repetição por cinco minutos, pausa e retorno de interrupção no celular. Usar as três músicas anteriores apenas como referências de arranjo. Elas foram entregues em mix estéreo e não contêm faixas isoladas disponíveis.
+4. **Passa quando** ele identifica a ação de tocar e consegue mudar uma marcação sem explicação. Registrar o aparelho e qualquer atraso percebido. Corrigir a interação antes de ampliar a biblioteca.
+
+### V0.1 • Primeiro beat completo • 5 a 8 dias
+
+- Entregar Tocar, Pausar, Início, velocidade de 50 a 180 BPM, grade de 16 passos, volume, silêncio, Só este, adicionar, trocar, remover, desfazer e salvar no aparelho. Limite inicial de oito faixas por projeto. Ao atingir o limite, oferecer Trocar som.
+- Abrir com surdo, ganzá, pandeiro e tamborim. Biblioteca adicional de agogô, repique, madeira e palma. Três padrões editáveis, Samba de roda, Samba de quintal e Samba com balanço de choro. Incluir “Começar vazio”. Bases de fábrica permanecem intactas.
+- Primeiro padrão de teste abaixo. Cada grupo vale um pulso, cada X uma batida forte, x uma leve e ponto uma pausa. A edição simples liga ou desliga. A intensidade inicial depende da posição e do instrumento. Validar a levada com o músico.
+
+~~~text
+Pulso         1      2      3      4
+Surdo         x...   X...   x...   X...
+Ganzá         X.x.   X.x.   X.x.   X.x.
+Pandeiro      ..x.   .x.x   ..x.   .x.x
+Tamborim      ...x   ..x.   .x..   x..x
+~~~
+
+- **Passa quando** ele troca o tique, silencia o pandeiro, muda duas casas, ajusta a velocidade, salva e recupera a mesma batida após fechar o navegador. A reprodução continua durante edições.
+
+### V0.2 • Arranjo para o violão • 5 a 8 dias
+
+- Adicionar piano, piano elétrico e baixo. Escolher tom e sequência de acordes por trecho. Mostrar nomes brasileiros com cifras, como Dó (C). Oferecer três sequências revisadas pelo músico e edição de um acorde por compasso. Baixo segue a fundamental e teclas usam acordes curtos em região média.
+- Adicionar cartões “Entrada”, “Base” e “Final”. Cada cartão permite duplicar, mover, ativar faixas e definir repetições. Exemplo a 96 BPM em 2/4, com quatro compassos só de percussão, quatro com teclas e dezesseis para tocar violão por cima. Total de 30 segundos. O violão entra aos 10 segundos.
+- Controle “Balanço” com prévia e retorno ao original. Efeitos em Ajustar com intensidade de 0 a 100%, começando em zero. Sala curta e eco sincronizado. Incluir viradas e acentos como sons separados.
+- Exportar mistura WAV e arquivo de projeto portátil. **Passa quando** o WAV abre em outro aparelho, mantém as entradas previstas e o projeto reimportado soa igual com a mesma biblioteca.
+
+### V0.3 • Tocar e gravar junto • 7 a 12 dias
+
+- Importar áudio local, mostrar forma de onda simples, corte inicial, deslocamento em milissegundos e volumes independentes. Exibir duração e avisar se o áudio ultrapassar o arranjo. Oferecer estender a base por repetições. A primeira entrega exige alinhamento manual e não corrige variações de andamento.
+- Gravar após toque explícito e permissão, com contagem de dois compassos, teste de nível, recomendação de fone e monitoração desligada. Parar, ouvir, guardar ou refazer. Preservar a tomada anterior até confirmar. Se houver recusa, manter importação disponível.
+- Exportar por faixa com início comum e mesma duração. Por padrão, usar faixas secas e disponibilizar a mistura com efeitos separadamente. Testar reimportação no BandLab.
+- **Passa quando** ele grava ou importa um trecho, alinha com o surdo e consegue recuperar a gravação após reabrir. Testar fone com fio e Bluetooth separadamente.
+
+### V1 • Expansão conforme uso observado
+
+Priorizar pads e gravação de batidas se ele tocar na mesa para explicar ritmos. Priorizar favoritos e kits se ele gastar tempo procurando timbres. Priorizar mais blocos e automação de volume se pedir arranjos longos. Acrescentar pagode, partido-alto, bossa nova e samba-rock como pacotes revisados. Só iniciar sincronização entre aparelhos quando houver demanda e um desenho aprovado de privacidade, custos e recuperação.
+
+## 04 · Direção de produção musical
+
+A identidade sonora começa pela marcação de samba. Gravar ou licenciar amostras individuais limpas, com ataques preservados, variações de intensidade e duas ou três tomadas por articulação. Catalogar origem, licença para distribuição dentro do app e atribuição. Uma licença para usar um loop numa música pode não permitir redistribuir o som avulso.
+
+| Camada | Função | Orientação para a primeira mixagem |
+|---|---|---|
+| Surdo | Sustentar o pulso | Alternar abafado e aberto, acentuar o segundo tempo. |
+| Ganzá ou madeira | Marcar o tique | Prévia de duas alternativas, uma contínua e outra seca. Evitar agudos cansativos. |
+| Pandeiro | Dar movimento | Separar polegar, tapa e platinelas no kit expandido. |
+| Tamborim e agogô | Responder à frase | Poucos acentos, com pausas para o solista. |
+| Teclas e baixo | Sustentar os acordes | Pouca movimentação aguda, graves curtos para conviver com o surdo. |
+
+Produzir uma versão seca antes de ligar efeitos. Testar em caixa de celular, fone e mono. Usar uma gravação autorizada de violão para avaliar se os ataques e as frases rápidas continuam claros. Comparar os kits em volumes semelhantes. Manter margem no barramento principal e verificar picos da exportação abaixo de −1 dBFS. Se o pico ultrapassar o teto, aplicar ganho uniforme à mistura e informar o ajuste.
+
+## 05 · Engenharia para desenvolvimento em cloud
+
+**Decisão inicial** — Aplicativo web responsivo em React, TypeScript estrito e Vite. Web Audio API para reprodução, IndexedDB para projetos, Vitest para lógica e Playwright para fluxos. Usar o gerenciador e as convenções existentes se já houver repositório. A nuvem compila, testa e serve arquivos estáticos por HTTPS. O aparelho processa o som. Isso evita que a conexão determine o tempo da música.
+
+### Fronteiras do código
+
+| Pasta sugerida | Responsabilidade e contrato |
 |---|---|
-| Licença / abertura | Open source, licença MIT |
-| Gêneros-alvo | 3D estilo Sonic (pista com caminhos alternativos) + jogos interativos de física e de diálogo/puzzle |
-| Tamanho de um jogo | Médio: 8–12 fases, 1–2 h, hub 3D, progressão, saves |
-| Idiomas | PT-BR primeiro, EN em seguida |
-| Plataformas do jogo | Navegador + desktop (Windows/Linux/Mac), Android depois |
-| Plataforma do editor | Navegador, empacotável como app desktop, **offline-first** |
-| Controles | Gamepad de Xbox em primeiro lugar, mais teclado+mouse e touch |
-| Telemetria | Zero. Nenhum dado sai da máquina sem ação explícita. |
+| src/domain | Projeto, validação, conversão de tempo e comandos reversíveis. Funções puras sem navegador. |
+| src/audio | Motor com preparar, tocar, pausar, parar, prévia, atualizar e liberar. Recebe eventos musicais e devolve posição. |
+| src/catalog | Manifestos de kits, busca por apelidos, licenças e padrões. IDs estáveis independentes da tradução. |
+| src/storage | Salvar, listar, abrir, duplicar, migrar e excluir. Implementação local substituível. |
+| src/ui | Componentes de transporte, linha de som, grade, biblioteca, projetos e avisos. |
+| src/export | Renderização offline, codificação WAV e empacotamento. |
+| tests e docs | Projetos antigos de teste, matriz de aparelhos, decisões, direitos de áudio e feedback. |
 
-### Técnicas
-| Assunto | Decisão | Por quê |
-|---|---|---|
-| Linguagem do núcleo | **TypeScript** | Hot reload instantâneo, sem espera de compilação num PC de 8 GB |
-| Renderização | **Three.js**, WebGL2 como padrão, WebGPU ligado automaticamente quando confiável | Chip Intel integrado roda WebGL2 de forma muito mais previsível |
-| Física | **Rapier** (Rust compilado para WebAssembly), 2D e 3D | Velocidade de Rust exatamente onde ela importa, sem custo de compilação para nós |
-| Arquitetura interna | **ECS** por baixo, **árvore de objetos** amigável por cima | Performance de ECS, mentalidade simples de "objetos numa cena" |
-| 2D e 3D | Um único renderizador (2D = 3D ortográfico) | Permite misturar sprites dentro de cenas 3D |
-| UI do editor | React + Vite | Ecossistema maduro, empacota como desktop via Tauri |
-| Formato do projeto | Pasta de arquivos de texto legíveis + cache binário derivado | Bom para Git, para diffs e para IA editar |
-| Nuvem | Supabase (projetos, saves, links de publicação) | Já disponível para a família |
-| Colaboração ao vivo | CRDT (Yjs) desde a fundação do modelo de dados | Retrofit de CRDT depois é reescrita; agora é barato |
+### Modelo mínimo de projeto
 
-> **Mudança em relação ao rascunho inicial:** o núcleo em Rust+WebAssembly foi descartado. O gargalo real do hardware da família é a GPU integrada, não a CPU — Rust custaria minutos de compilação a cada mudança e ganharia quase nada. A performance de Rust entra pela porta certa: Rapier.
+Exemplo reduzido de uma faixa. Um pulso vale uma semínima. O bloco inicial de 16 semicolcheias cobre dois compassos de samba em 2/4. Os números da grade indicam pulsos consecutivos. O modelo admite outros tamanhos sem mudar o formato dos eventos.
 
----
+~~~json
+{
+  "schemaVersion": 1,
+  "id": "meu-samba-01",
+  "name": "Meu samba 01",
+  "bpm": 96,
+  "meter": [2, 4],
+  "stepsPerBeat": 4,
+  "kitVersion": "roda@1",
+  "tracks": [
+    {"id":"t1","soundId":"surdo","gain":0.72,"muted":false}
+  ],
+  "patterns": [
+    {"id":"p1","steps":16,"events":[
+      {"trackId":"t1","step":0,"velocity":0.55},
+      {"trackId":"t1","step":4,"velocity":0.9},
+      {"trackId":"t1","step":8,"velocity":0.55},
+      {"trackId":"t1","step":12,"velocity":0.9}
+    ]}
+  ],
+  "arrangement": [{"patternId":"p1","repeats":1}]
+}
+~~~
 
-## 3. Orçamento de performance
+Guardar posição, prévia, solo temporário e seleção de tela fora do projeto. Validar referências, faixas de valores e IDs antes de carregar. Nas próximas versões, acrescentar acordes, efeitos e referências a gravações por migração testada. Manter a cópia anterior até confirmar a migração. Abrir versões futuras incompatíveis sem sobrescrever. Sons ausentes devem aparecer com nome e opção de substituição.
 
-Máquina de referência (a máquina da casa): **Intel Core i5, gráficos Intel integrados, 8 GB de RAM.**
+### Relógio e sinal
 
-| Métrica | Meta | Teto duro |
-|---|---|---|
-| Resolução | 720p | escala dinâmica até 540p antes de perder fps |
-| Quadro | 16,6 ms (60 fps) | nunca acima de 20 ms |
-| — lógica + ECS | 4 ms | |
-| — física | 3 ms | |
-| — render | 8 ms | |
-| Chamadas de desenho | 300 | 600 |
-| Triângulos visíveis | 250 mil | 500 mil |
-| RAM do jogo | 400 MB | 700 MB |
-| RAM do editor | 700 MB | 1,2 GB |
-| Download de um jogo publicado | 15 MB | 25 MB |
+1. Criar ou retomar AudioContext no gesto de tocar. Carregar primeiro o kit atual e decodificar uma vez por amostra. Exibir “Preparando sons” e impedir partidas duplicadas. Falha de uma amostra identifica a faixa e oferece nova tentativa.
+2. Agendar pelo relógio de áudio. Começar com verificação a cada 25 ms e horizonte de 100 ms. Calcular o instante a partir da origem e do índice absoluto. A 96 BPM cada passo dura 156,25 ms e o ciclo dura 2,5 s. Usar requestAnimationFrame só para o cursor.
+3. Criar uma fonte por disparo. Ligar fonte → ganho de intensidade → canal → saída principal. Prévia usa barramento próprio. Aplicar rampas curtas nos volumes. Cancelar fontes futuras ao parar e reagendar mudanças de andamento no pulso seguinte preservando a fase. Retirar nós encerrados.
+4. Ao ocultar a página ou perder o áudio, pausar com aviso e permitir retorno por toque. Testar chamadas, bloqueio de tela e troca de saída. Caso o agendamento falhe em aparelhos reais, medir antes de migrar a lógica crítica para AudioWorklet.
+5. Compartilhar a função que monta eventos entre reprodução e OfflineAudioContext. Fixar a ordem das variações por projeto para repetir a execução. Na exportação, incluir cauda de efeitos ou oferecer ciclo de duração exata. Estimar memória antes de renderizar gravações longas.
 
-**Como as metas são mantidas:**
-- **Qualidade adaptativa automática.** Um supervisor mede o tempo de quadro e desliga em ordem: sombras distantes → densidade de partículas → resolução de renderização → qualidade de sombra → pós-processamento. Sobe de novo quando sobra folga.
-- **Modo leve do editor.** Quando o jogo está em teste, o editor reduz seu próprio custo (para de redesenhar painéis, baixa a taxa da viewport de edição) e dá prioridade ao jogo.
-- **Orçamento verificado em CI.** Uma cena de referência roda num teste automático a cada mudança; se o tempo de quadro estourar, a mudança não entra.
-- **Instancing e atlas por padrão.** Anéis, árvores e peças de pista repetidas viram uma chamada de desenho só.
+### Dados, implantação e recuperação
 
----
+- Salvar rascunho após 500 ms sem edição e ao sair do foco quando possível. Mostrar “Salvando”, “Salvo neste aparelho” ou “Falha ao salvar”. Só confirmar depois da transação. Manter histórico de 50 ações na sessão. Se faltar espaço, preservar o estado aberto e oferecer cópia JSON de emergência já na V0.1.
+- A troca de navegador, limpeza de dados ou mudança do domínio da prévia pode perder acesso aos projetos. Usar domínio estável no piloto. Na V0.3, incluir as gravações no pacote portátil com manifesto e validar tamanho, tipo e caminhos na importação. Nunca publicar tomadas pessoais no repositório.
+- Carregar kit e arquivos do mesmo domínio. Cache com nomes versionados. Na fase offline, instalar service worker apenas depois de testar atualização e recuperação. Não ativar nova versão durante a reprodução.
+- Ambiente de desenvolvimento com Node LTS fixado, arquivo de dependências travado e comandos documentados. Em cada alteração, rodar instalação limpa, lint, checagem de tipos, testes, build e testes de navegador. Criar prévia HTTPS privada quando autorizada. Validar manualmente no aparelho antes de promover. Guardar o build anterior e testar retorno com dados compatíveis.
+- Sem credenciais no cliente e sem envio de áudio por padrão. Para sincronização futura, prever conta opcional, acesso por proprietário, armazenamento privado, exclusão e cópia em conflito. Medir uso somente com consentimento. O piloto pode usar anotações manuais.
 
-## 4. Arquitetura em camadas
+## 06 · Critérios de entrega
 
-```
-┌──────────────────────────────────────────────────────┐
-│  Perfis de interface                                 │
-│  Criança · Design · Criador · Programador            │
-├──────────────────────────────────────────────────────┤
-│  Editor (React)                                      │
-│  cena · inspetor · blocos · nós · pista · timeline   │
-│  interface · assets · teste ao vivo · assistente IA  │
-├──────────────────────────────────────────────────────┤
-│  Camada de autoria                                   │
-│  blocos ⇄ TypeScript (mesma árvore) · peças · undo   │
-│  documento CRDT (Yjs) · watcher de assets            │
-├──────────────────────────────────────────────────────┤
-│  Kits de jogo                                        │
-│  Velocidade (Sonic) · Física-brinquedo · Diálogo     │
-│  Inimigos · Chefes · Interativos · HUD               │
-├──────────────────────────────────────────────────────┤
-│  Runtime (núcleo)                                    │
-│  ECS · cena · scripting · entrada · áudio · save     │
-├──────────────────────────────────────────────────────┤
-│  Base                                                │
-│  Three.js (WebGL2/WebGPU) · Rapier (wasm) · WebAudio │
-└──────────────────────────────────────────────────────┘
-```
+| Verificação | Resultado esperado |
+|---|---|
+| Início em celular | Em teste com cache vazio, medir tempo até a primeira batida. Meta de até 3 s a 10 Mbps, kit inicial de até 2 MB. |
+| Precisão | Renderizar 120 ciclos a 96 BPM. Duração exata de 300 s sem cauda. Comparar eventos com a grade usando impulsos de teste. |
+| Uso real | Tocar por 10 min com oito faixas, editar e mudar BPM. Nenhuma batida duplicada ou falha audível. Medir separadamente o atraso do toque. |
+| Segurança da edição | Trocar de base, cancelar, desfazer remoção, recarregar e simular armazenamento cheio. Nenhuma confirmação falsa de salvamento. |
+| Layout | Testar 320, 360, 390, 768 e 1366 px, zoom, foco, leitor de tela e modo paisagem. Verificar Safari no iPhone e Chrome no Android reais. |
+| Exportação | Abrir WAV em outro programa, comparar entradas e duração. Importar o pacote em um perfil limpo e conferir cada faixa. |
+| Privacidade | Confirmar no painel de rede que não há upload de áudio. Recusar microfone e continuar editando. |
 
-Regra de ouro: **cada camada só conhece a de baixo.** O runtime roda sem o editor (é ele que vai dentro do jogo publicado, e pesa poucos megabytes).
+Automatizar matemática musical, migrações, busca, histórico e recuperação. Nos testes de interface, simular o motor para validar estados e manter pelo menos um fluxo com áudio real. Não aceitar captura de tela como prova de funcionamento sonoro.
 
----
+## 07 · Ciclo de feedback
 
-## 5. Formato do projeto
+**Roteiro de 15 minutos.** Deixar que ele execute as tarefas sem apontar botões. Quando ele travar, perguntar “Onde você esperava encontrar isso?”. Registrar a primeira tentativa antes de ajudar.
 
-```
-MeuJogo/
-  jogo.faisca           # manifesto: nome, ícone, config, versão
-  cenas/
-    fase-01.cena        # texto legível (JSON5 comentado)
-    hub.cena
-  pecas/                # objetos reutilizáveis entre projetos
-    inimigo-patrulheiro.peca
-    plataforma-movel.peca
-  scripts/
-    inimigo.blocos      # árvore de blocos
-    inimigo.ts          # o MESMO script, visto como código
-  assets/
-    modelos/ texturas/ sons/ musicas/ fontes/
-  interface/
-    menu-principal.ui
-  .faisca/              # cache derivado — não vai para o Git
-```
+1. “Coloca um samba pra tocar.” Meta de até 10 segundos.
+2. “Quero ouvir só aquele tique-tique. Agora troca por outro.” Meta de até 30 segundos.
+3. “Deixa esse som mais baixo e tira uma batida. Desfaz a última mudança.” Meta de até 45 segundos.
+4. “Faz uma versão sua, fecha e abre de novo.” Meta de até um minuto.
+5. “O que você continuaria fazendo no BandLab?” Anotar a tarefa exata e o motivo.
 
-Tudo em texto. Um `git diff` mostra "mudou a velocidade do inimigo de 3 para 5", não um blob binário.
+Repetir com a mesma tarefa no BandLab se ele topar. Alternar a ordem no teste seguinte para reduzir o efeito de prática. As metas são hipóteses. Um único músico orienta a personalização, sem comprovar facilidade para todos.
 
----
+**Ficha para cada observação** — Data, versão, aparelho, tarefa, frase literal, primeiro toque, tempo, ajuda necessária, impacto, proposta, teste de confirmação e resultado.
 
-## 6. Modelo de dados: ECS com cara de árvore
+Priorizar perda de projeto, som quebrado e bloqueios antes de recursos novos. Se ele procurar o tique em Efeitos, incluir o apelido também nessa busca. Se perguntar por onde começar, revisar o botão principal. Se acertar a tarefa e pedir mais timbres, criar um pacote. Mudar uma hipótese por rodada e repetir a tarefa original antes de fechar o item.
 
-Por baixo, componentes em arrays contíguos (rápido de percorrer). Por cima, o editor mostra:
+## 08 · Instrução pronta para o agente de construção
 
-```
-Fase 1
-├─ Sonic          (Personagem Veloz, Câmera Alvo)
-├─ Pista
-│  ├─ Reta A      (Malha, Colisor)
-│  ├─ Loop        (Malha, Colisor, Superfície Grudenta)
-│  └─ Rampa       (Malha, Colisor)
-├─ Anéis (x50)    (instanciado — 1 chamada de desenho)
-└─ Inimigos
-   └─ Patrulheiro (Inimigo Patrulheiro, Vida)
-```
-
-Componentes têm nomes em português na interface e em inglês no código. `Personagem Veloz` ⇄ `SpeedCharacter`.
-
----
-
-## 7. Programação: blocos e código são a mesma coisa
-
-Esta é a decisão mais importante do projeto.
-
-Blocos e TypeScript não são dois sistemas que se convertem um no outro — são **duas visualizações da mesma árvore sintática**. Você clica em "ver como código", edita uma linha, volta para blocos, e o bloco mudou. Nada se perde no caminho.
-
-```
-[quando o jogador encostar em mim]          on(Toque, (jogador) => {
-  [tocar som "mola.ogg"]           ⇄          tocarSom("mola.ogg");
-  [empurrar jogador para cima 20]             empurrar(jogador, CIMA, 20);
-                                            });
-```
-
-- **Nós (grafo)** são a terceira visão, boa para lógica de fase e cutscenes.
-- **Gatilho e resposta**: "quando o jogador entra aqui → abre a porta e toca som", montado só apontando e clicando. É o coração do perfil Design.
-- **Erros em português**, com o bloco culpado destacado e uma correção sugerida: *"O inimigo não tem Vida. Quer que eu adicione?"* → [Sim]
-- **Console ao vivo** durante o teste: `vidas 10`, `ir fase 3`, `voar`.
-- **Peças** (prefabs + comportamento) são exportáveis e reutilizáveis entre todos os jogos da família.
-- **Assistente de IA** no editor gera blocos a partir de uma frase. A arquitetura fica pronta na v1; o recurso liga quando vocês quiserem, e a engine funciona 100% sem ele.
-
----
-
-## 8. O editor
-
-**Quatro perfis**, trocáveis a qualquer momento — mesma engine, interfaces diferentes:
-
-| Perfil | Para quem | O que mostra |
-|---|---|---|
-| **Criança** | O filho | Botões grandes, ícones, narração por voz, nada destrutivo sem confirmação, "Modo Brincar de Criar" |
-| **Design** | A esposa | Cena, peças, cores, luz, diálogos, interface, gatilho-e-resposta, publicar. Zero código visível. |
-| **Criador** | Você | Tudo de Design + blocos e nós |
-| **Programador** | Você, depois | Tudo + código, console, inspetor de performance |
-
-**Teste ao vivo:** play, pause, passo-a-passo e **rebobinar 5 segundos**. Hot reload é prioridade máxima — mudar um valor e ver o efeito sem reiniciar a fase.
-
-**Tema:** escuro moderno de estúdio; o Modo Criança é claro e colorido.
-
----
-
-## 9. Kit Velocidade — o coração Sonic
-
-O controlador de personagem é o sistema mais caro e mais importante da engine.
-
-**Modelo de movimento:**
-- Velocidade **ao longo da superfície**, não no plano do mundo. O personagem tem um "para cima" próprio, que se alinha à normal do chão — é isso que faz loops, paredes e corkscrews funcionarem.
-- Aceleração, atrito, atrito de derrapagem, velocidade máxima no chão, no ar e rolando: todos deslizadores no inspetor.
-- Gravidade que só puxa para fora da superfície quando a velocidade cai abaixo do limite de aderência — o momento exato em que Sonic despenca do loop se estiver devagar.
-- Rolar ganha velocidade descendo e perde subindo.
-
-**Brinquedos de pista:** molas, aceleradores, rails de grind, canhões, loop-the-loop, corkscrew, wall run, homing attack, anéis, checkpoints. (Nado fica fora da v1.)
-
-**Câmera:** segue a pista automaticamente, com liberdade parcial no analógico. Abre o campo de visão ao acelerar. Sem enjoo, sem frustração.
-
-**Efeitos de velocidade:** rastro, distorção da lente, linhas de vento — todos com um clique.
-
-**Construção de fase, três ferramentas:**
-1. **Spline de pista** (o carro-chefe) — você desenha uma linha no espaço, ela vira estrada com largura, inclinação e loops, com colisão gerada automaticamente.
-2. **Peças modulares** que encaixam numa grade, com rotação em ângulos fixos.
-3. **Terreno esculpível** para o entorno.
-Mais o **pincel de espalhar**: pinte árvores, anéis e inimigos.
-
----
-
-## 10. Outros kits
-
-- **Física-brinquedo** — caixas que quebram, objetos que empurram e empilham, alavancas, portas, plataformas móveis, esteiras, veículos simples.
-- **Diálogo e puzzle** — balões de fala, escolhas, inventário, itens, chaves e fechaduras.
-- **Inimigos** — patrulheiro, perseguidor, atirador, voador; todos configuráveis sem código.
-- **Chefes** — máquina de fases de ataque, montada visualmente.
-- **HUD e menus** — editor de interface por arrastar, com temas prontos.
-- **Cutscenes** — timeline de câmera, falas e ações.
-- **Áudio** — efeitos, música em camadas adaptativas (acelera quando o jogador acelera), áudio espacial 3D, e gravação de voz direto no editor.
-
----
-
-## 11. Assets
-
-- Importação por arrastar: PNG, Aseprite, glTF/GLB, Blender, Tiled, WAV/OGG.
-- **Reimport automático** quando o arquivo muda no disco.
-- **Foto de desenho no papel vira sprite** — recorte automático de fundo. (Sim, isso existe para o desenho do filho virar personagem.)
-- Compressão agressiva na publicação (KTX2/Basis para texturas, Draco para malhas).
-- **Kit inicial próprio** já instalado: personagens, peças de pista, sons e músicas, com licença livre.
-- Geração por IA (textura, som, sprite) fica para a v2, sempre opcional.
-
----
-
-## 12. Colaboração, nuvem e publicação
-
-- **Projetos sincronizados** entre as máquinas da família via Supabase; funciona offline e sincroniza depois.
-- **Edição colaborativa em tempo real** (Yjs/CRDT) — os dois no mesmo projeto ao mesmo tempo.
-- **Histórico visual** com "voltar no tempo" no editor, e Git de verdade por baixo para quem quiser.
-- **Publicar** gera: link web (privado, para mandar para as avós), player desktop com "cartucho" (arquivo único), e APK Android depois.
-- **Galeria da família** com capa, vídeo e todos os jogos criados.
-
----
-
-## 13. Criança, acessibilidade e segurança
-
-- Modo Criança: botões grandes, ícones, **narração por voz** dos menus (ele ainda não lê), confirmação em tudo que apaga.
-- **Modo Brincar de Criar**: ele monta fases arrastando peças, sem menus.
-- Ajudas de dificuldade ligáveis a qualquer momento: invencibilidade, velocidade reduzida, pulo assistido, "nunca cai no buraco".
-- Acessibilidade: paletas para daltonismo, legendas, redução de movimento, remapeamento total de controles.
-- Segurança: **zero telemetria**, e jogos publicados **sem acesso à rede por padrão**.
-
----
-
-## 14. Roadmap
-
-Entrega em fatias. Cada fatia é um pull request, e termina com **algo que vocês abrem no navegador e usam**.
-
-### Mês 1 — Um jogo jogável de verdade
-| Fatia | Entrega | Você consegue |
-|---|---|---|
-| **M0** ✅ | Esqueleto: Vite, TS, Three.js, ECS, laço de jogo, contador de fps | Abrir uma janela 3D e confirmar que o PC aguenta |
-| **M1** ✅ | Personagem controlável, câmera que segue, **gamepad de Xbox** | Andar com um bonequinho usando o controle |
-| **M2** ✅ | Rapier: gravidade, rampas, momentum, **superfície grudenta** | Correr num loop e sair dele |
-| **M3** ✅ | Editor v0: viewport, árvore de cena, inspetor, salvar/carregar, hot reload | Montar uma pista com peças e testar na hora |
-| **M4** ✅ | Anéis, molas, inimigo patrulheiro, meta, HUD, save | **Um jogo completo, do início ao fim** |
-
-> **Fora de ordem, e resolvido:** a M3 foi entregue antes da M2. Enquanto o Rapier não
-> chegava, o chão das peças no teste ao vivo do editor era uma *consulta de altura*, e não
-> um colisor: dava para subir a rampa e ficar em pé na plataforma, mas não havia parede,
-> teto nem superfície grudenta. A M2 apagou essa consulta: hoje cada peça vira um colisor
-> de malha no Rapier, do jeito que ela é desenhada, e o que se vê é o que se colide.
-
-### Mês 2 — Autoria de verdade
-M5 ✅ blocos ⇄ código · M6 ✅ gatilho-e-resposta e perfil Design · M7 ✅ spline de pista · M8 importação de assets e kit inicial
-
-> **Sobre a M8 (fechada, com adiamentos explícitos).** A primeira fatia é o pipeline de
-> importação em si (`@faisca/assets`): reconhecer o formato pela extensão,
-> gerar metadados (tipo, hash, tamanho) e decidir se um caminho é
-> importação nova, reimportação com o arquivo mudado, ou o mesmo de sempre
-> — a parte pura e testável de "reimport automático quando o arquivo muda
-> no disco" da seção 11. Hoje ela reconhece PNG e WAV/OGG; glTF/GLB,
-> Blender, Tiled e Aseprite ficam marcados como "reconhecido, ainda sem
-> importador" para entrar por cima do mesmo formato. Vem junto o
-> `@faisca/kit-inicial`: um kit já instalado (herói, moeda, peça de pista,
-> pulo, moeda e música de hub) gerado por código — placeholder de
-> verdade (PNG e WAV reais, passam pelo importador), não a arte licenciada
-> final da seção 11, que ainda falta.
+> Leia este plano e inspecione o repositório. Comece pela V0. Registre as decisões e as dúvidas que só o músico pode resolver. Se ele ainda não estiver disponível, use a grade aberta como hipótese e construa uma prova reversível. Implemente primeiro um fluxo que realmente toca, edita, para e recupera o padrão. Separe domínio, áudio, interface e armazenamento desde o primeiro commit. Use sons de teste identificados se faltarem amostras licenciadas. Não declare o timbre aprovado sem ouvir com o músico.
 >
-> A segunda fatia dá ao editor um painel de Assets: o kit inicial já entra
-> no catálogo (`editor.catalogo`, um `CatalogoDeAssets`) assim que o
-> editor abre, e arrastar um arquivo — ou clicar para escolher — importa
-> pelo mesmo pipeline, com reimportação por nome de arquivo decidida pelo
-> hash, não por duplicata. Um formato sem importador vira aviso na barra,
-> sem travar o resto do arrasto.
+> Trabalhe em entregas pequenas. Primeiro faça o motor com dois sons e testes de tempo. Depois a tela responsiva com prévia, grade e controles por faixa. Em seguida implemente biblioteca, cópias de bases, histórico e persistência. Por último execute os testes da V0.1 e documente o piloto. Conserve as escolhas reversíveis enquanto aguarda o teste com o usuário.
 >
-> A terceira fatia é o mais perto que um editor rodando no navegador chega
-> de "reimport automático quando o arquivo muda no disco": o botão
-> **Sincronizar pasta assets/** reabre a pasta inteira pelo seletor do
-> sistema (`webkitdirectory`) e manda todo o conteúdo de volta ao
-> `catalogo` de uma vez — o hash de cada arquivo decide sozinho quem é
-> novo, quem mudou e quem ficou igual, e `removerAusentes` tira do
-> catálogo o que sumiu da pasta desde a última sincronização. Não é um
-> watcher de verdade (o navegador não deixa o editor ficar de olho no
-> disco sozinho, só reagir quando alguém aperta o botão), mas reaproveita
-> a mesma lógica pura e já testada do `@faisca/assets` — nada novo para
-> testar aqui, só o encanamento de ler `File.webkitRelativePath`. Um
-> watcher de disco de verdade (fora do navegador), foto-vira-sprite e a
-> compressão KTX2/Draco ficam para as próximas fatias da M8.
->
-> A quarta fatia tira o GLB (glTF binário) da lista de "reconhecido, ainda
-> sem importador": `validarGlb` confere a assinatura `glTF`, o tamanho do
-> arquivo batendo com o cabeçalho, e que o primeiro bloco é um JSON com o
-> campo `asset` que todo glTF 2.0 tem — o suficiente para separar um
-> modelo de verdade de um arquivo corrompido antes de aceitar no
-> catálogo, sem montar a cena (isso é trabalho do motor 3D, que ainda não
-> lê glTF). glTF em texto (`.gltf`, que aponta para `.bin` e texturas à
-> parte), Blender, Tiled e Aseprite continuam só reconhecidos.
->
-> A quinta fatia fecha os quatro importadores que faltavam, na mesma
-> receita: validação estrutural de verdade, sem montar cena, sem
-> dependência nova. `.gltf` reaproveita a mesma regra do bloco JSON do GLB
-> (`validarDocumentoGltf`, agora compartilhada entre os dois); `.tmx`
-> (Tiled) é lido como texto e confere a tag `<map>` com `width`, `height`,
-> `tilewidth` e `tileheight`, sem parser de XML; `.ase`/`.aseprite` confere
-> a assinatura `0xA5E0` do cabeçalho de 128 bytes e o tamanho declarado; e
-> `.blend` aceita tanto o `.blend` normal (assinatura `BLENDER`) quanto o
-> comprimido (assinatura gzip), sem entrar nos blocos DNA internos. Com
-> isso os seis formatos da seção 11 saem de "reconhecido, ainda sem
-> importador" — nenhum usa mais essa marca hoje, embora o campo continue
-> existindo para o próximo formato que entrar assim.
->
-> O que fica de fora da M8, por escolha explícita e não por esquecimento:
-> **foto-vira-sprite** (uma foto de desenho em papel virando sprite) exige
-> decodificar imagem de verdade — JPEG de câmera de celular, com todo o
-> ruído que isso traz — o que não dá para fazer à mão com a mesma
-> confiabilidade do encoder PNG hoje existente; e a **compressão agressiva
-> no publish** (KTX2/Basis para textura, Draco para malha) exige
-> codificadores binários reais, não algo hand-rolled. As duas coisas
-> pedem trazer dependência nova para o monorepo — decisão que a M8 optou
-> por não tomar agora, para manter `@faisca/assets` e `@faisca/kit-inicial`
-> sem dependências externas, como o encoder de PNG e o de WAV já são. Ficam
-> como trabalho futuro, fora desta milestone: um watcher de disco de
-> verdade fora do navegador também é adiamento da terceira fatia, pelo
-> mesmo motivo (exigiria um processo Node rodando ao lado do editor, hoje
-> fora do escopo). O que a M8 entrega fechado: os seis formatos do plano
-> com validação estrutural real, o painel de Assets do editor, a
-> sincronização de pasta, e o kit inicial gerado por código como
-> placeholder — a arte licenciada final da seção 11 continua pendente.
-
-> **Sobre a M7.** A pista sai de uma curva Catmull-Rom desenhada clicando no
-> viewport (ferramenta **Pista**): cada ponto guarda posição, largura e
-> inclinação, e o montador gera a fita e o colisor de malha dela do mesmo
-> jeito que já gerava para as peças modulares — nenhuma peca do controlador
-> de movimento mudou, porque ele já seguia a normal de qualquer colisor. O
-> loop vertical de verdade (a curva virando de cabeça para baixo) e o ajuste
-> de largura/inclinação por ponto ficam de fora desta fatia: entram depois,
-> em cima do mesmo formato de dados.
-
-> **Sobre a M6.** As regras não são um formato: são a **terceira visão da mesma
-> árvore** da seção 7. Uma regra é um bloco `quando` com uma pilha de ações
-> simples dentro, e o que a tela de regras não sabe desenhar (um `se`, uma
-> conta) ela conta e avisa, em vez de esconder ou apagar. Junto vieram a peça
-> **Área** (o "aqui" de *quando o jogador entra aqui*), a **Porta** — primeiro
-> brinquedo do kit Física-brinquedo da seção 10 — e um banco de sons
-> **sintetizados**, que segura o "toca som" até a importação de áudio da M8.
-> O perfil **Criança** aparece na lista de perfis, desligado: ele é a M12.
-
-### Mês 3 — Família
-M9 editor de interface e menus · M10 diálogos e cutscenes · M11 publicar link + galeria · M12 Modo Criança com narração
-
-> **Sobre a M9 (fechada, quatro fatias entregues).** Mesma receita da M8: fatias
-> finas, começando pelo pacote-base puro e testável, sem UI. A primeira fatia
-> é `@faisca/interface`, análogo a `@faisca/autoria` mas para telas 2D em vez
-> de cenas 3D: um catálogo de elementos (`elementos.ts` — texto, botão,
-> imagem, barra de progresso, painel), o documento editável de uma tela
-> (`UiDocument`/`UiNode`, ancorada por canto/borda em vez de posição absoluta,
-> para sobreviver a mudança de tamanho de tela) e o formato de arquivo `.ui`
-> que grava só o que foi editado, um elemento por linha — o mesmo corte que
-> o `.cena` já faz. Sem `History`/desfazer nesta fatia, mesma decisão que a
-> M8 tomou para o catálogo de assets.
->
-> A segunda fatia é o painel "Tela" no editor (`apps/editor/src/ui/Telas.tsx`):
-> a mesma classe `Editor` ganha um `UiDocument` (`editor.tela`) e métodos de
-> mutação no mesmo formato dos da cena 3D (`addElemento`, `selectTela`,
-> `setTelaAncora`, `setTelaOffset`, `setTelaTexto`, `setTelaCor`,
-> `removeTelaSelection`, `renameTela`) — sem `history.record`, porque a
-> decisão de não ter desfazer para o documento de tela, tomada na fatia 1,
-> continua valendo aqui. O painel reaproveita os componentes e o CSS que já
-> existem para a árvore de cena e o inspetor (grade de elementos, lista com
-> seleção, campos de âncora/deslocamento/texto/cor), sem estilo novo.
->
-> A terceira fatia é o `UiRenderer` (`packages/interface/src/renderizador.ts`):
-> a sincronização de `UiDocument` com elementos DOM de verdade, o que já
-> permite aposentar o HUD hardcoded de `kit-velocidade/src/hud.ts` quando
-> algum kit quiser trocar. Ela não mora em `@faisca/runtime` nem é um sistema
-> de fase `'render'` como o `visualSyncSystem` da cena 3D: é dirigida pelos
-> eventos que o próprio `UiDocument.on` já emite (fatia 1), então
-> `@faisca/interface` continua sem depender do runtime. As contas de estilo
-> (posição por âncora, aparência por tipo de elemento, largura do
-> preenchimento da barra) são funções puras e testadas; a classe `UiRenderer`
-> que mexe em `document`/DOM de verdade não tem teste unitário, mesma
-> convenção de `GameHud` — o repositório não tem jsdom/happy-dom instalado.
->
-> A quarta fatia fecha os quatro adiamentos que as anteriores tinham deixado
-> escritos, e com eles a M9:
->
-> - **O clique do botão vira gatilho de regra.** O catálogo de
->   `@faisca/blocos` ganha o evento `AoClicar` ("quando o botão for clicado"),
->   que entrega o **nome** do botão — um evento só serve a tela inteira, em vez
->   de um evento por botão. O fio tem três pedaços, um por pacote, sem nenhum
->   deles passar a conhecer o outro: `UiRenderer.onClique` (em
->   `@faisca/interface`) só diz *qual botão*, com um ouvinte único na raiz;
->   `Montador.cliqueNaTela(nome)` (em `@faisca/autoria`) dispara `AoClicar` em
->   todo script vivo, porque um botão de tela não é peça da cena e não tem
->   dono; e o editor, que já depende dos dois, é o único lugar onde as pontas
->   se encontram. A tela só é montada durante o play — em modo de edição um
->   botão de verdade por cima do palco roubaria o clique de colocar peça.
-> - **Campo vivo por quadro.** `CamposVivos` (`packages/interface/src/vivo.ts`)
->   é a tabela "este campo deste nó vale o que esta função devolver", com um
->   `atualizar()` que passa por ela; quem a chama a cada quadro é um sistema de
->   fase `'render'` criado pelo editor (`TelaViva`, ordem 890), e não pelo
->   pacote — `@faisca/interface` continua sem depender de `@faisca/runtime`,
->   mesma decisão da fatia 3, e em troca a conta é testável sem janela e sem
->   laço de jogo. Uma ligação tem `passo` de arredondamento (`0.01` numa barra
->   de 200px é meio pixel) para uma barra amarrada ao relógio não refazer o
->   estilo do elemento a cada quadro; nó que sumiu da tela some da lista, e
->   valor que não é número deixa o campo como estava. No editor a barra
->   escolhe a fonte por um `select` (Vidas, Anéis, Tempo, Velocidade), todas
->   normalizadas de 0 a 1 porque o campo que as recebe é o `valor` da barra.
-> - **Temas prontos** (`packages/interface/src/temas.ts`), o que a seção 10
->   pedia junto do "arrastar": Noite, Papel, Doce e Arcade. Um tema é uma
->   tabela por **tipo** de elemento, e não por nó, para valer também para o
->   próximo elemento arrastado; `aplicarTema` só chama `setCor`/`setFields`,
->   que já emitem os eventos que o `UiRenderer` escuta, e deixa intacto o nó
->   de um tipo que o tema não conhece.
-> - **O `.ui` no disco.** O editor grava a tela em `localStorage` com chave
->   própria (`faisca:fase-01.ui`, com o mesmo atraso de 500 ms do `.cena`) e
->   tem Baixar/Abrir no painel Tela, pelo `readInterface`/`writeInterface` que
->   a fatia 1 já tinha. Chave e arquivo separados do `.cena` de propósito: são
->   dois formatos no plano, e quem tem duas fases e uma tela só não deveria
->   copiar a tela para dentro de cada fase. Abrir um `.ui` solta as ligações
->   de campo vivo — os nós carregados são outros nós.
-
-### Depois
-Co-op local em tela dividida · nuvem e colaboração ao vivo · nós/grafo · Android · assistente de IA · online privado · 2D completo com tilemap · WebGPU como padrão quando o hardware permitir.
-
----
-
-## 15. Riscos, com franqueza
-
-| Risco | Gravidade | O que fazemos |
-|---|---|---|
-| Controlador Sonic é difícil de acertar | Alta | É M2, cedo. Se o "sentir" não vier, sobra tempo para iterar. |
-| GPU integrada não aguenta a ambição visual | Alta | Orçamento de performance verificado em CI desde M0. |
-| Editor visual é muitíssimo trabalho | Alta | Entregue em fatias finas; cada uma já é usável. |
-| Blocos ⇄ código bidirecional é sofisticado | Média | Uma árvore só, nunca duas. Decidido na fundação. |
-| Escopo crescer demais | Média | Este documento é o contrato. O que não está aqui é "depois". |
-| 8 GB de RAM apertados com editor + jogo | Média | Modo leve do editor, e teto de RAM medido. |
-
----
-
-## 16. Glossário
-
-**Anel** · o coletável clássico. **Blocos** · programação por peças encaixáveis. **Cena** · uma fase ou tela. **CRDT** · tecnologia que deixa duas pessoas editarem ao mesmo tempo sem conflito. **ECS** · organização interna que separa os dados dos comportamentos, para ir rápido. **Hot reload** · mudar e ver na hora, sem reiniciar. **Peça** · objeto pronto e reutilizável. **Spline** · linha curva que você desenha e vira pista. **Superfície grudenta** · a gravidade que segue o chão e permite loops. **WebGL2 / WebGPU** · as duas formas de o navegador falar com a placa de vídeo.
+> A cada entrega informe o que funciona, arquivos alterados, como executar, testes realizados, limitações reais e próxima hipótese. Entregue README, código, testes, manifesto de sons, registro de decisões e roteiro de avaliação. Não publique externamente, adicione contas ou avance para gravação antes de validar o núcleo. Use o desenho como referência visual estática. O comportamento descrito no plano orienta a implementação.

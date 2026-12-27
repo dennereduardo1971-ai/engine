@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { PHONE, cell, loudest, open, state, stats } from './helpers.ts';
+import { PHONE, SOUND_COUNT, cell, loudest, open, state, stats } from './helpers.ts';
 
 test.use(PHONE);
 
@@ -187,6 +187,22 @@ test('som que não chega é nomeado, o resto toca e dá para tentar de novo', as
   broken = false;
   await page.getByRole('alert').getByRole('button', { name: 'Tentar de novo' }).tap();
   await expect(page.getByText('Não carregou.')).toHaveCount(0);
+});
+
+test('a conexão cai depois de abrir e nenhum som da biblioteca fica de fora', async ({ page, context }) => {
+  const arrived = new Set<string>();
+  page.on('requestfinished', (r) => r.url().endsWith('.flac') && arrived.add(r.url()));
+  await open(page);
+  await expect.poll(() => arrived.size).toBe(SOUND_COUNT);
+  await context.setOffline(true);
+  await page.getByRole('button', { name: 'Adicionar som' }).tap();
+  const items = page.locator('.item-main');
+  await expect(items).toHaveCount(SOUND_COUNT);
+  for (const item of await items.all()) {
+    await item.tap();
+    expect(await loudest(page, 250)).toBeGreaterThan(0.001);
+  }
+  await expect(page.getByText(/Não carregou/)).toHaveCount(0);
 });
 
 test('sair da tela pausa, guarda o lugar e avisa', async ({ page }) => {

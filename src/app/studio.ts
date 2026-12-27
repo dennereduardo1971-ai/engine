@@ -5,7 +5,7 @@
 import type { Engine, PreviewNote } from '../audio/engine.ts';
 import { baseOf, defaultTrack, projectFromBase } from '../catalog/bases.ts';
 import { normalize, type Nicknames } from '../catalog/search.ts';
-import { autoHit, soundName, soundOf, translateHit } from '../catalog/sounds.ts';
+import { SOUNDS, autoHit, soundName, soundOf, translateHit } from '../catalog/sounds.ts';
 import * as cmd from '../domain/commands.ts';
 import { commit, endGesture, redo, startHistory, undo, type History } from '../domain/history.ts';
 import { parseProject } from '../domain/parse.ts';
@@ -84,7 +84,13 @@ export class Studio {
     } catch {
       // Navegação privada ou armazenamento bloqueado: o estúdio funciona, só não guarda.
     }
-    this.engine.prefetch(this.project.tracks.map((t) => t.soundId));
+    void this.prefetchAll();
+  }
+
+  /** Primeiro o que está na tela; depois a biblioteca, um por vez. Assim a conexão pode cair sem emudecer som nenhum. */
+  private async prefetchAll() {
+    await this.engine.prefetch(this.project.tracks.map((t) => t.soundId));
+    for (const { id } of SOUNDS) await this.engine.prefetch([id]);
   }
 
   subscribe = (fn: () => void) => {
@@ -133,8 +139,7 @@ export class Studio {
     if (this.state.playback === 'preparando') return;
     this.set({ playback: 'preparando' });
     try {
-      const failed = await this.engine.prepare(this.audible.tracks.map((t) => t.soundId));
-      this.setFailed(failed);
+      await this.prepare(this.audible.tracks.map((t) => t.soundId));
       // A espera pode ter terminado depois de um Pausar.
       if ((this.state.playback as Playback) !== 'preparando') return;
       if (await this.engine.play(this.audible, from, this.soloId)) this.set({ playback: 'tocando' });
@@ -166,18 +171,19 @@ export class Studio {
     this.notify(text);
   }
 
-  private setFailed(failed: string[]) {
-    const now = new Set([...this.state.failed].filter((id) => !this.audible.tracks.some((t) => t.soundId === id)));
-    for (const id of failed) now.add(id);
+  /** Prepara os sons e marca os que falharam. A marca de um som que não foi pedido agora fica como estava. */
+  private async prepare(soundIds: string[]) {
+    const failed = await this.engine.prepare(soundIds);
+    const now = new Set([...this.state.failed].filter((id) => !soundIds.includes(id)).concat(failed));
     this.set({ failed: now });
-    if (failed.length) {
-      this.notify(`Não carregou: ${failed.map(soundName).join(', ')}.`, 'erro', { label: 'Tentar de novo', run: () => void this.retry() });
-    }
+    if (!failed.length) return;
+    const mute = new Set(this.audible.tracks.map((t) => t.soundId).filter((id) => now.has(id)));
+    if (mute.size) this.notify(`Não carregou: ${[...mute].map(soundName).join(', ')}.`, 'erro', { label: 'Tentar de novo', run: () => void this.retry() });
   }
 
   async retry() {
     this.dismiss();
-    this.setFailed(await this.engine.prepare(this.audible.tracks.map((t) => t.soundId)));
+    await this.prepare(this.audible.tracks.map((t) => t.soundId));
   }
 
   preview(note: PreviewNote) {
@@ -225,7 +231,7 @@ export class Studio {
     this.set({ history, touched: true, ...(keep ? {} : { solo: null }) });
     if (!this.state.auditioning) this.engine.update(this.project, this.soloId);
     const added = this.project.tracks.map((t) => t.soundId).filter((id) => !before.has(id));
-    if (added.length && this.state.playback !== 'parado') void this.engine.prepare(added).then((f) => f.length && this.setFailed(f));
+    if (added.length && this.state.playback !== 'parado') void this.prepare(added);
     this.scheduleSave();
   }
 
@@ -320,7 +326,7 @@ export class Studio {
     clearTimeout(this.saveTimer);
     this.set({ history: startHistory(project), named, save, solo: null, auditioning: null, cursor: 0, playback: 'parado', failed: new Set(), touched: save !== 'nada' });
     this.engine.update(project, null);
-    this.engine.prefetch(project.tracks.map((t) => t.soundId));
+    void this.engine.prefetch(project.tracks.map((t) => t.soundId));
   }
 
   private scheduleSave() {

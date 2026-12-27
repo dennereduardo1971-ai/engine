@@ -33,6 +33,7 @@ Depois da Proposta 01 ficou claro que o usuário de referência é um músico ex
 | Salva sozinho; **Salvar** só dá nome | Ninguém perde ideia por esquecer um botão |
 | Pausa ao sair da tela, e a tela não apaga enquanto toca | O plano pede a pausa. Com o violão na mão, o celular bloquearia no meio da música |
 | Um arquivo FLAC por instrumento, com todas as tomadas | Kit inicial de 0,7 MB em quatro requisições |
+| Depois do kit, baixa sozinho o resto da biblioteca (1,2 MB), um som por vez | Antes, se a conexão caísse, todo som ainda não usado ficava mudo. Aconteceu no primeiro teste no PC |
 | Teto suave em −1 dBFS na saída | Oito faixas no máximo somam mais do que cabe |
 
 ## Dúvidas que só ele resolve

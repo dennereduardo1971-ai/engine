@@ -16,7 +16,8 @@ export interface PreviewNote {
 
 /** O que o estúdio espera de um motor. Os testes usam um simulado com este mesmo contrato. */
 export interface Engine {
-  prefetch(soundIds: Iterable<string>): void;
+  /** Só baixa, sem avisar falha: quem precisar do som pede de novo. */
+  prefetch(soundIds: Iterable<string>): Promise<void>;
   /** Carrega os sons e devolve os que falharam. */
   prepare(soundIds: Iterable<string>): Promise<string[]>;
   /** Começa em `from` (passos). Devolve falso se outra ordem chegou antes de ficar pronto. */
@@ -64,8 +65,8 @@ export class WebAudioEngine implements Engine {
     return { ctx, bank: this.bank, mixer: this.mixer };
   }
 
-  prefetch(soundIds: Iterable<string>) {
-    for (const id of soundIds) download(id).catch(() => undefined);
+  async prefetch(soundIds: Iterable<string>) {
+    await Promise.all([...soundIds].map((id) => download(id).catch(() => undefined)));
   }
 
   async prepare(soundIds: Iterable<string>) {

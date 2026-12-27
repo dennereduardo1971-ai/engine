@@ -50,6 +50,9 @@ const kit = JSON.parse(readFileSync('src/catalog/kit.json', 'utf8')) as {
   sounds: Record<string, { articulations: Record<string, { at: number; dur: number; lead: number; gain: number }[][]> }>;
 };
 
+/** Quantos sons a biblioteca tem. */
+export const SOUND_COUNT = Object.keys(kit.sounds).length;
+
 /** Troca o arquivo de um som por impulsos de uma amostra, um em cada ataque. */
 export async function impulses(page: Page, soundId: string) {
   const sr = 44100;

@@ -3,6 +3,7 @@ import { IDBFactory } from 'fake-indexeddb';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Studio } from '../src/app/studio.ts';
 import type { Engine, PreviewNote } from '../src/audio/engine.ts';
+import { SOUNDS } from '../src/catalog/sounds.ts';
 import { patchTrack } from '../src/domain/commands.ts';
 import { hitAt, mainPattern, type Project } from '../src/domain/project.ts';
 import { IndexedDbStore, type ProjectStore } from '../src/storage/store.ts';
@@ -17,7 +18,12 @@ class FakeEngine implements Engine {
   previews: PreviewNote[] = [];
   starts: number[] = [];
   gate: Promise<void> = Promise.resolve();
-  prefetch() {}
+  fetched: string[][] = [];
+  fetching: Promise<void> = Promise.resolve();
+  async prefetch(ids: Iterable<string>) {
+    this.fetched.push([...ids]);
+    await this.fetching;
+  }
   async prepare(ids: Iterable<string>) {
     await this.gate;
     return [...new Set(ids)].filter((id) => this.failing.has(id));
@@ -109,6 +115,38 @@ describe('tocar', () => {
     engine.failing.clear();
     await studio.retry();
     expect(studio.state.failed.size).toBe(0);
+  });
+
+  it('falha nova não apaga a marca das antigas, e tentar de novo vale para todas', async () => {
+    engine.failing = new Set(['ganza', 'caixa']);
+    await studio.play();
+    studio.addSound('caixa');
+    await vi.waitFor(() => expect([...studio.state.failed]).toEqual(['ganza', 'caixa']));
+    expect(studio.state.notice?.text).toBe('Não carregou: Ganzá, Caixa.');
+    engine.failing.clear();
+    await studio.retry();
+    expect(studio.state.failed.size).toBe(0);
+  });
+
+  it('som que volta a carregar perde a marca', async () => {
+    engine.failing.add('caixa');
+    await studio.play();
+    const id = studio.addSound('caixa')!;
+    await vi.waitFor(() => expect(studio.state.failed.has('caixa')).toBe(true));
+    studio.removeTrack(id);
+    engine.failing.clear();
+    studio.addSound('caixa');
+    await vi.waitFor(() => expect(studio.state.failed.size).toBe(0));
+  });
+
+  it('ao abrir, baixa primeiro o que está na tela e depois a biblioteca inteira, um som por vez', async () => {
+    let arrive = () => {};
+    engine.fetching = new Promise((r) => (arrive = r));
+    await studio.restore();
+    expect(engine.fetched).toEqual([['surdo', 'ganza', 'pandeiro', 'tamborim']]);
+    arrive();
+    await vi.waitFor(() => expect(new Set(engine.fetched.flat())).toEqual(new Set(SOUNDS.map((s) => s.id))));
+    expect(engine.fetched.slice(1).every((ids) => ids.length === 1)).toBe(true);
   });
 
   it('interrupção do sistema pausa, guarda o lugar e avisa', async () => {

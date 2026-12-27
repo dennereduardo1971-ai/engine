@@ -276,8 +276,11 @@ export class Studio {
     if (key.length < 2 || !soundOf(soundId)) return;
     const nicknames = { ...this.state.nicknames, [key]: soundId };
     this.set({ nicknames });
-    this.store.setNicknames(nicknames).catch(() => undefined);
-    this.notify(`“${word.trim()}” agora encontra ${soundName(soundId)}.`);
+    const [said, name] = [word.trim(), soundName(soundId)];
+    this.store.setNicknames(nicknames).then(
+      () => this.notify(`“${said}” agora encontra ${name}.`),
+      () => this.notify(`“${said}” encontra ${name} só até você fechar: não deu para guardar.`),
+    );
   }
 
   // Bases ------------------------------------------------------------------

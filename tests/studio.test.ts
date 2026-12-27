@@ -182,6 +182,21 @@ describe('editar', () => {
     expect(studio.project.tracks).toHaveLength(8);
   });
 
+  it('só diz que aprendeu a palavra depois de gravar', async () => {
+    let commit = () => {};
+    open({ ...stub, setNicknames: () => new Promise((r) => (commit = r)) });
+    studio.teach('Chiquitim', 'chocalho');
+    await new Promise((r) => setTimeout(r));
+    expect(studio.state.nicknames).toEqual({ chicitim: 'chocalho' });
+    expect(studio.state.notice).toBeNull();
+    commit();
+    await vi.waitFor(() => expect(studio.state.notice?.text).toBe('“Chiquitim” agora encontra Chocalho de madeira.'));
+
+    open({ ...stub, setNicknames: () => Promise.reject(new Error('cheio')) });
+    studio.teach('Chiquitim', 'chocalho');
+    await vi.waitFor(() => expect(studio.state.notice?.text).toContain('não deu para guardar'));
+  });
+
   it('a palavra ensinada fica guardada', async () => {
     studio.teach('Chiquitim', 'chocalho');
     await vi.waitFor(async () => expect(await new IndexedDbStore().nicknames()).toEqual({ chicitim: 'chocalho' }));

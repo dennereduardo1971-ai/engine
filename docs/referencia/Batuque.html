@@ -1,0 +1,545 @@
+<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Batuque Studio · Plano de construção</title><style>
+body{max-width:900px;margin:auto;padding:4vw;background:#faf9f5;color:#20292c;font:17px/1.6 system-ui}h1{font-size:clamp(32px,7vw,68px);letter-spacing:-.05em;line-height:1}h2{margin-top:3em;border-top:2px solid;padding-top:18px;color:#11604d;line-height:1.25}h3{margin-top:2em}td,th{padding:10px;text-align:left;border-bottom:1px solid #bcc7ce;vertical-align:top}th{background:#deeee6}table{border-collapse:collapse;font-size:15px}li{margin-bottom:12px}pre,blockquote{background:#e9efec;padding:18px;margin:0;overflow:auto}section{max-width:390px;margin:32px auto 8px;background:#111519;color:#f5f7f8;padding:16px;border-radius:24px;font-size:16px}small,section p,center{font-size:14px;color:#bcc7ce}center{color:#526364}section div{margin:24px 0}b{background:#85f2b3;color:#111519;padding:12px;border-radius:10px}article{margin:14px 0;color:var(--c)}aside{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:6px}i{background:#303b45;border-radius:7px;height:44px;display:grid;place-items:center;color:#111519}.on{background:var(--c)}span{display:flex;justify-content:space-between}@media(max-width:650px){table{display:block;overflow:auto}td{min-width:120px}section{padding:10px;font-size:14px}}@media print{section,tr,h2,h3{break-inside:avoid}h2,h3{break-after:avoid}body{font-size:11pt}*{print-color-adjust:exact}}</style><body><h1 id="batuque-studio">Batuque Studio</h1>
+<p>Direção de produto, desenho de interface e engenharia • Proposta
+01</p>
+<p><strong>Primeiro resultado esperado</strong> — Ele abre o estúdio,
+toca um samba, encontra o “tique-tique”, ouve esse som sozinho, muda a
+batida e salva uma versão dele. Tudo na mesma tela. O violão continua
+com ele.</p>
+<p>Use o BandLab como referência para as tarefas que ele já conhece.
+Compare o tempo e as dúvidas nas mesmas tarefas. A vantagem que queremos
+demonstrar é que ele consegue começar sem conhecer termos de produção
+musical.</p>
+<h2 id="a-primeira-tela">01 · A primeira tela</h2>
+<p>O projeto abre como “Meu samba”, com uma cópia editável de Samba de
+roda pronta para tocar. O navegador começa em silêncio. Sem cadastro,
+tutorial obrigatório ou pedido de microfone. Uma frase abaixo da grade
+ensina o gesto principal. Ela desaparece após a primeira edição e fica
+disponível em Ajuda.</p>
+<p><strong>Ordem de leitura</strong> — Tocar → escolher a base →
+encontrar o instrumento → marcar batidas. O botão de tocar é o único
+elemento grande preenchido de verde. Salvar fica visível. Desfazer fica
+indisponível até a primeira alteração. Exportar, abrir, duplicar e ajuda
+ficam em Mais, com texto ao lado dos símbolos.</p>
+<section><small>BATUQUE　 /　 MEU SAMBA　　　　 Salvar　 ·　 Mais</small><div><b>▶　Tocar</b>　 96 BPM　　↶ Desfazer</div><strong>Samba de roda ⌄</strong><p>Tempos 1–2　　 ·　　 3–4</p><article style="--c:#ff947e"><span>Surdo <small>　Só este　 ♫　 Ajustar</small></span><aside><i class="on">•</i><i></i><i></i><i></i><i class="on">•</i><i></i><i></i><i></i></aside></article><article style="--c:#f8ce67"><span>Ganzá <small>　Só este　 ♫　 Ajustar</small></span><aside><i class="on">•</i><i></i><i class="on">•</i><i></i><i class="on">•</i><i></i><i class="on">•</i><i></i></aside></article><article style="--c:#72d6df"><span>Pandeiro <small>　Só este　 ♫　 Ajustar</small></span><aside><i></i><i></i><i class="on">•</i><i></i><i></i><i class="on">•</i><i></i><i class="on">•</i></aside></article><article style="--c:#bfadff"><span>Tamborim <small>　Só este　 ♫　 Ajustar</small></span><aside><i></i><i></i><i></i><i class="on">•</i><i></i><i></i><i class="on">•</i><i></i></aside></article>＋ Adicionar som<p>Toque nos quadrados para mudar a batida.</p></section><center>Estudo visual estático · Celular em pé</center>
+<h3 id="como-cada-ação-funciona">Como cada ação funciona</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Onde ele toca</th>
+<th>O que acontece</th>
+<th>Como voltar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tocar</td>
+<td>Começa no primeiro tempo. O botão vira Pausar e uma linha percorre a
+grade.</td>
+<td>Pausar preserva a posição. Início volta ao primeiro tempo.</td>
+</tr>
+<tr class="even">
+<td>Nome do som</td>
+<td>Ouve uma batida de exemplo, mesmo com a faixa muda.</td>
+<td>A prévia termina sozinha.</td>
+</tr>
+<tr class="odd">
+<td>Só este</td>
+<td>O loop toca apenas essa faixa. Se estava parado, começa a
+tocar.</td>
+<td>“Ouvir todos” restaura a combinação e o estado de reprodução
+anteriores.</td>
+</tr>
+<tr class="even">
+<td>Alto-falante</td>
+<td>Silencia a faixa, mantendo o volume e as marcações.</td>
+<td>Tocar de novo reativa.</td>
+</tr>
+<tr class="odd">
+<td>Quadrado</td>
+<td>Acende e toca uma amostra ao marcar com o transporte parado. Durante
+o loop, vale na próxima passagem.</td>
+<td>Tocar de novo apaga. Desfazer recupera.</td>
+</tr>
+<tr class="even">
+<td>Volume</td>
+<td>Arrastar muda só aquela faixa. Mostrar percentual durante o
+ajuste.</td>
+<td>Desfazer trata o arraste inteiro como uma ação.</td>
+</tr>
+<tr class="odd">
+<td>Adicionar som</td>
+<td>Abre uma lista com busca, prévia e botão Adicionar. A faixa entra
+vazia e visível.</td>
+<td>Fechar mantém tudo. Remover faixa permite desfazer.</td>
+</tr>
+<tr class="even">
+<td>Nome da base</td>
+<td>Ouve uma prévia temporária. “Usar em nova cópia” preserva a criação
+atual.</td>
+<td>Cancelar restaura a posição e a mixagem.</td>
+</tr>
+<tr class="odd">
+<td>Salvar</td>
+<td>Na primeira vez, sugere “Meu samba 01”. Depois confirma “Salvo neste
+aparelho”.</td>
+<td>Mais → Meus projetos permite reabrir e duplicar.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="direção-visual-e-acessibilidade">02 · Direção visual e
+acessibilidade</h2>
+<p><strong>Conceito</strong> — Uma mesa de ritmo que se lê como uma
+lista. Cada linha responde a três perguntas. Qual é o som? Está tocando?
+Em que momento toca? Evitar uma segunda tela de mixer até o teste
+indicar necessidade.</p>
+<ul>
+<li>Fundo grafite #111519, superfície #1C232A, texto #F5F7F8, secundário
+#BCC7CE. Botão principal #85F2B3 com texto escuro. Percussão grave em
+coral, marcação em amarelo e harmonia em lilás. Cada célula ligada
+também exibe um ponto. O cursor usa contorno branco.</li>
+<li>Fonte do sistema, corpo de 16 px, títulos de 24 px, rótulos a partir
+de 14 px. Espaçamento em múltiplos de 4 px. Cantos de 12 px nos painéis
+e 8 px nos controles. Ícones simples acompanhados de palavras nas ações
+menos familiares. Evitar textura, medidores decorativos e animações
+contínuas quando parado.</li>
+<li><strong>Computador</strong> — Até 1200 px de largura útil. Nome,
+controles, volume e 16 casas alinhados por linha. Separar visualmente
+grupos de quatro. Cabeçalho de tempos fixo ao rolar. O painel de sons
+ocupa a lateral apenas enquanto aberto.</li>
+<li><strong>Celular em pé</strong> — Nome e controles acima das casas.
+Em 390 px, usar margens de 12 px, oito casas de 42 px com 4 px de
+intervalo e área vertical de 48 px. Mostrar “Tempos 1–2” e “Tempos 3–4”.
+Abaixo de 380 px, usar quatro casas por página e seletor de tempo 1 a 4.
+Nenhuma rolagem lateral da página. A página de edição fica fixa durante
+a reprodução. Um indicador mostra qual trecho está tocando. Transporte
+sempre acessível e respeitando a área segura.</li>
+<li>A grade começa com quatro linhas. Volume no celular abre por
+“Ajustar” junto com Trocar som e Remover. A biblioteca sobe da parte
+inferior, com busca, Recentes, Percussão, Teclas, Baixo e Efeitos
+conforme houver conteúdo. Buscar “tique”, “chocalho” e “ganzá” deve
+encontrar a mesma família. Oferecer também uma madeira seca, pois a
+descrição do som é ambígua.</li>
+<li>Teclado físico com setas para mover o foco e Enter para alternar.
+Espaço controla reprodução fora de campos e botões. Leitor de tela
+anuncia “Ganzá, tempo 2, divisão 3, ligado”. Usar botões com estado
+pressionado, foco visível, contraste WCAG AA, movimento reduzido e
+mensagens sem anunciar cada pulso.</li>
+</ul>
+<h2 id="construção-por-versões">03 · Construção por versões</h2>
+<p>Cada etapa termina com uma demonstração no aparelho dele. Os prazos
+são estimativas para uma pessoa desenvolvendo, com amostras já
+licenciadas e sem contar espera por feedback. Revisar depois do primeiro
+teste de áudio.</p>
+<h3 id="v0-descoberta-e-prova-de-som-2-a-3-dias">V0 • Descoberta e prova
+de som • 2 a 3 dias</h3>
+<ol type="1">
+<li>Pedir que ele mostre como cria uma base no BandLab. Anotar aparelho,
+navegador, fone, onde procura o som e termos que usa. Perguntar se
+prefere tocar pads ao vivo ou desenhar a batida. Não exigir acesso à
+conta.</li>
+<li>Mostrar dois desenhos com a mesma tarefa. Um traz a grade aberta, o
+outro traz uma lista com “Editar batida”. Escolher pelo número de
+tentativas e pela preferência dele. A grade aberta é a hipótese
+inicial.</li>
+<li>Construir uma prova local com surdo e duas opções de tique. Validar
+toque, repetição por cinco minutos, pausa e retorno de interrupção no
+celular. Usar as três músicas anteriores apenas como referências de
+arranjo. Elas foram entregues em mix estéreo e não contêm faixas
+isoladas disponíveis.</li>
+<li><strong>Passa quando</strong> ele identifica a ação de tocar e
+consegue mudar uma marcação sem explicação. Registrar o aparelho e
+qualquer atraso percebido. Corrigir a interação antes de ampliar a
+biblioteca.</li>
+</ol>
+<h3 id="v0.1-primeiro-beat-completo-5-a-8-dias">V0.1 • Primeiro beat
+completo • 5 a 8 dias</h3>
+<ul>
+<li>Entregar Tocar, Pausar, Início, velocidade de 50 a 180 BPM, grade de
+16 passos, volume, silêncio, Só este, adicionar, trocar, remover,
+desfazer e salvar no aparelho. Limite inicial de oito faixas por
+projeto. Ao atingir o limite, oferecer Trocar som.</li>
+<li>Abrir com surdo, ganzá, pandeiro e tamborim. Biblioteca adicional de
+agogô, repique, madeira e palma. Três padrões editáveis, Samba de roda,
+Samba de quintal e Samba com balanço de choro. Incluir “Começar vazio”.
+Bases de fábrica permanecem intactas.</li>
+<li>Primeiro padrão de teste abaixo. Cada grupo vale um pulso, cada X
+uma batida forte, x uma leve e ponto uma pausa. A edição simples liga ou
+desliga. A intensidade inicial depende da posição e do instrumento.
+Validar a levada com o músico.</li>
+</ul>
+<pre class="text"><code>Pulso         1      2      3      4
+Surdo         x...   X...   x...   X...
+Ganzá         X.x.   X.x.   X.x.   X.x.
+Pandeiro      ..x.   .x.x   ..x.   .x.x
+Tamborim      ...x   ..x.   .x..   x..x</code></pre>
+<ul>
+<li><strong>Passa quando</strong> ele troca o tique, silencia o
+pandeiro, muda duas casas, ajusta a velocidade, salva e recupera a mesma
+batida após fechar o navegador. A reprodução continua durante
+edições.</li>
+</ul>
+<h3 id="v0.2-arranjo-para-o-violão-5-a-8-dias">V0.2 • Arranjo para o
+violão • 5 a 8 dias</h3>
+<ul>
+<li>Adicionar piano, piano elétrico e baixo. Escolher tom e sequência de
+acordes por trecho. Mostrar nomes brasileiros com cifras, como Dó (C).
+Oferecer três sequências revisadas pelo músico e edição de um acorde por
+compasso. Baixo segue a fundamental e teclas usam acordes curtos em
+região média.</li>
+<li>Adicionar cartões “Entrada”, “Base” e “Final”. Cada cartão permite
+duplicar, mover, ativar faixas e definir repetições. Exemplo a 96 BPM em
+2/4, com quatro compassos só de percussão, quatro com teclas e dezesseis
+para tocar violão por cima. Total de 30 segundos. O violão entra aos 10
+segundos.</li>
+<li>Controle “Balanço” com prévia e retorno ao original. Efeitos em
+Ajustar com intensidade de 0 a 100%, começando em zero. Sala curta e eco
+sincronizado. Incluir viradas e acentos como sons separados.</li>
+<li>Exportar mistura WAV e arquivo de projeto portátil. <strong>Passa
+quando</strong> o WAV abre em outro aparelho, mantém as entradas
+previstas e o projeto reimportado soa igual com a mesma biblioteca.</li>
+</ul>
+<h3 id="v0.3-tocar-e-gravar-junto-7-a-12-dias">V0.3 • Tocar e gravar
+junto • 7 a 12 dias</h3>
+<ul>
+<li>Importar áudio local, mostrar forma de onda simples, corte inicial,
+deslocamento em milissegundos e volumes independentes. Exibir duração e
+avisar se o áudio ultrapassar o arranjo. Oferecer estender a base por
+repetições. A primeira entrega exige alinhamento manual e não corrige
+variações de andamento.</li>
+<li>Gravar após toque explícito e permissão, com contagem de dois
+compassos, teste de nível, recomendação de fone e monitoração desligada.
+Parar, ouvir, guardar ou refazer. Preservar a tomada anterior até
+confirmar. Se houver recusa, manter importação disponível.</li>
+<li>Exportar por faixa com início comum e mesma duração. Por padrão,
+usar faixas secas e disponibilizar a mistura com efeitos separadamente.
+Testar reimportação no BandLab.</li>
+<li><strong>Passa quando</strong> ele grava ou importa um trecho, alinha
+com o surdo e consegue recuperar a gravação após reabrir. Testar fone
+com fio e Bluetooth separadamente.</li>
+</ul>
+<h3 id="v1-expansão-conforme-uso-observado">V1 • Expansão conforme uso
+observado</h3>
+<p>Priorizar pads e gravação de batidas se ele tocar na mesa para
+explicar ritmos. Priorizar favoritos e kits se ele gastar tempo
+procurando timbres. Priorizar mais blocos e automação de volume se pedir
+arranjos longos. Acrescentar pagode, partido-alto, bossa nova e
+samba-rock como pacotes revisados. Só iniciar sincronização entre
+aparelhos quando houver demanda e um desenho aprovado de privacidade,
+custos e recuperação.</p>
+<h2 id="direção-de-produção-musical">04 · Direção de produção
+musical</h2>
+<p>A identidade sonora começa pela marcação de samba. Gravar ou
+licenciar amostras individuais limpas, com ataques preservados,
+variações de intensidade e duas ou três tomadas por articulação.
+Catalogar origem, licença para distribuição dentro do app e atribuição.
+Uma licença para usar um loop numa música pode não permitir redistribuir
+o som avulso.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Camada</th>
+<th>Função</th>
+<th>Orientação para a primeira mixagem</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Surdo</td>
+<td>Sustentar o pulso</td>
+<td>Alternar abafado e aberto, acentuar o segundo tempo.</td>
+</tr>
+<tr class="even">
+<td>Ganzá ou madeira</td>
+<td>Marcar o tique</td>
+<td>Prévia de duas alternativas, uma contínua e outra seca. Evitar
+agudos cansativos.</td>
+</tr>
+<tr class="odd">
+<td>Pandeiro</td>
+<td>Dar movimento</td>
+<td>Separar polegar, tapa e platinelas no kit expandido.</td>
+</tr>
+<tr class="even">
+<td>Tamborim e agogô</td>
+<td>Responder à frase</td>
+<td>Poucos acentos, com pausas para o solista.</td>
+</tr>
+<tr class="odd">
+<td>Teclas e baixo</td>
+<td>Sustentar os acordes</td>
+<td>Pouca movimentação aguda, graves curtos para conviver com o
+surdo.</td>
+</tr>
+</tbody>
+</table>
+<p>Produzir uma versão seca antes de ligar efeitos. Testar em caixa de
+celular, fone e mono. Usar uma gravação autorizada de violão para
+avaliar se os ataques e as frases rápidas continuam claros. Comparar os
+kits em volumes semelhantes. Manter margem no barramento principal e
+verificar picos da exportação abaixo de −1 dBFS. Se o pico ultrapassar o
+teto, aplicar ganho uniforme à mistura e informar o ajuste.</p>
+<h2 id="engenharia-para-desenvolvimento-em-cloud">05 · Engenharia para
+desenvolvimento em cloud</h2>
+<p><strong>Decisão inicial</strong> — Aplicativo web responsivo em
+React, TypeScript estrito e Vite. Web Audio API para reprodução,
+IndexedDB para projetos, Vitest para lógica e Playwright para fluxos.
+Usar o gerenciador e as convenções existentes se já houver repositório.
+A nuvem compila, testa e serve arquivos estáticos por HTTPS. O aparelho
+processa o som. Isso evita que a conexão determine o tempo da
+música.</p>
+<h3 id="fronteiras-do-código">Fronteiras do código</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pasta sugerida</th>
+<th>Responsabilidade e contrato</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>src/domain</td>
+<td>Projeto, validação, conversão de tempo e comandos reversíveis.
+Funções puras sem navegador.</td>
+</tr>
+<tr class="even">
+<td>src/audio</td>
+<td>Motor com preparar, tocar, pausar, parar, prévia, atualizar e
+liberar. Recebe eventos musicais e devolve posição.</td>
+</tr>
+<tr class="odd">
+<td>src/catalog</td>
+<td>Manifestos de kits, busca por apelidos, licenças e padrões. IDs
+estáveis independentes da tradução.</td>
+</tr>
+<tr class="even">
+<td>src/storage</td>
+<td>Salvar, listar, abrir, duplicar, migrar e excluir. Implementação
+local substituível.</td>
+</tr>
+<tr class="odd">
+<td>src/ui</td>
+<td>Componentes de transporte, linha de som, grade, biblioteca, projetos
+e avisos.</td>
+</tr>
+<tr class="even">
+<td>src/export</td>
+<td>Renderização offline, codificação WAV e empacotamento.</td>
+</tr>
+<tr class="odd">
+<td>tests e docs</td>
+<td>Projetos antigos de teste, matriz de aparelhos, decisões, direitos
+de áudio e feedback.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="modelo-mínimo-de-projeto">Modelo mínimo de projeto</h3>
+<p>Exemplo reduzido de uma faixa. Um pulso vale uma semínima. O bloco
+inicial de 16 semicolcheias cobre dois compassos de samba em 2/4. Os
+números da grade indicam pulsos consecutivos. O modelo admite outros
+tamanhos sem mudar o formato dos eventos.</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;schemaVersion&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="st">&quot;meu-samba-01&quot;</span><span class="fu">,</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Meu samba 01&quot;</span><span class="fu">,</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;bpm&quot;</span><span class="fu">:</span> <span class="dv">96</span><span class="fu">,</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;meter&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span> <span class="dv">4</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;stepsPerBeat&quot;</span><span class="fu">:</span> <span class="dv">4</span><span class="fu">,</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;kitVersion&quot;</span><span class="fu">:</span> <span class="st">&quot;roda@1&quot;</span><span class="fu">,</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;tracks&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span><span class="dt">&quot;id&quot;</span><span class="fu">:</span><span class="st">&quot;t1&quot;</span><span class="fu">,</span><span class="dt">&quot;soundId&quot;</span><span class="fu">:</span><span class="st">&quot;surdo&quot;</span><span class="fu">,</span><span class="dt">&quot;gain&quot;</span><span class="fu">:</span><span class="dv">0</span><span class="er">.</span><span class="dv">72</span><span class="fu">,</span><span class="dt">&quot;muted&quot;</span><span class="fu">:</span><span class="kw">false</span><span class="fu">}</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;patterns&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span><span class="dt">&quot;id&quot;</span><span class="fu">:</span><span class="st">&quot;p1&quot;</span><span class="fu">,</span><span class="dt">&quot;steps&quot;</span><span class="fu">:</span><span class="dv">16</span><span class="fu">,</span><span class="dt">&quot;events&quot;</span><span class="fu">:</span><span class="ot">[</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>      <span class="fu">{</span><span class="dt">&quot;trackId&quot;</span><span class="fu">:</span><span class="st">&quot;t1&quot;</span><span class="fu">,</span><span class="dt">&quot;step&quot;</span><span class="fu">:</span><span class="dv">0</span><span class="fu">,</span><span class="dt">&quot;velocity&quot;</span><span class="fu">:</span><span class="dv">0</span><span class="er">.</span><span class="dv">55</span><span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>      <span class="fu">{</span><span class="dt">&quot;trackId&quot;</span><span class="fu">:</span><span class="st">&quot;t1&quot;</span><span class="fu">,</span><span class="dt">&quot;step&quot;</span><span class="fu">:</span><span class="dv">4</span><span class="fu">,</span><span class="dt">&quot;velocity&quot;</span><span class="fu">:</span><span class="dv">0</span><span class="er">.</span><span class="dv">9</span><span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>      <span class="fu">{</span><span class="dt">&quot;trackId&quot;</span><span class="fu">:</span><span class="st">&quot;t1&quot;</span><span class="fu">,</span><span class="dt">&quot;step&quot;</span><span class="fu">:</span><span class="dv">8</span><span class="fu">,</span><span class="dt">&quot;velocity&quot;</span><span class="fu">:</span><span class="dv">0</span><span class="er">.</span><span class="dv">55</span><span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>      <span class="fu">{</span><span class="dt">&quot;trackId&quot;</span><span class="fu">:</span><span class="st">&quot;t1&quot;</span><span class="fu">,</span><span class="dt">&quot;step&quot;</span><span class="fu">:</span><span class="dv">12</span><span class="fu">,</span><span class="dt">&quot;velocity&quot;</span><span class="fu">:</span><span class="dv">0</span><span class="er">.</span><span class="dv">9</span><span class="fu">}</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    <span class="ot">]</span><span class="fu">}</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;arrangement&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fu">{</span><span class="dt">&quot;patternId&quot;</span><span class="fu">:</span><span class="st">&quot;p1&quot;</span><span class="fu">,</span><span class="dt">&quot;repeats&quot;</span><span class="fu">:</span><span class="dv">1</span><span class="fu">}</span><span class="ot">]</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>Guardar posição, prévia, solo temporário e seleção de tela fora do
+projeto. Validar referências, faixas de valores e IDs antes de carregar.
+Nas próximas versões, acrescentar acordes, efeitos e referências a
+gravações por migração testada. Manter a cópia anterior até confirmar a
+migração. Abrir versões futuras incompatíveis sem sobrescrever. Sons
+ausentes devem aparecer com nome e opção de substituição.</p>
+<h3 id="relógio-e-sinal">Relógio e sinal</h3>
+<ol type="1">
+<li>Criar ou retomar AudioContext no gesto de tocar. Carregar primeiro o
+kit atual e decodificar uma vez por amostra. Exibir “Preparando sons” e
+impedir partidas duplicadas. Falha de uma amostra identifica a faixa e
+oferece nova tentativa.</li>
+<li>Agendar pelo relógio de áudio. Começar com verificação a cada 25 ms
+e horizonte de 100 ms. Calcular o instante a partir da origem e do
+índice absoluto. A 96 BPM cada passo dura 156,25 ms e o ciclo dura 2,5
+s. Usar requestAnimationFrame só para o cursor.</li>
+<li>Criar uma fonte por disparo. Ligar fonte → ganho de intensidade →
+canal → saída principal. Prévia usa barramento próprio. Aplicar rampas
+curtas nos volumes. Cancelar fontes futuras ao parar e reagendar
+mudanças de andamento no pulso seguinte preservando a fase. Retirar nós
+encerrados.</li>
+<li>Ao ocultar a página ou perder o áudio, pausar com aviso e permitir
+retorno por toque. Testar chamadas, bloqueio de tela e troca de saída.
+Caso o agendamento falhe em aparelhos reais, medir antes de migrar a
+lógica crítica para AudioWorklet.</li>
+<li>Compartilhar a função que monta eventos entre reprodução e
+OfflineAudioContext. Fixar a ordem das variações por projeto para
+repetir a execução. Na exportação, incluir cauda de efeitos ou oferecer
+ciclo de duração exata. Estimar memória antes de renderizar gravações
+longas.</li>
+</ol>
+<h3 id="dados-implantação-e-recuperação">Dados, implantação e
+recuperação</h3>
+<ul>
+<li>Salvar rascunho após 500 ms sem edição e ao sair do foco quando
+possível. Mostrar “Salvando”, “Salvo neste aparelho” ou “Falha ao
+salvar”. Só confirmar depois da transação. Manter histórico de 50 ações
+na sessão. Se faltar espaço, preservar o estado aberto e oferecer cópia
+JSON de emergência já na V0.1.</li>
+<li>A troca de navegador, limpeza de dados ou mudança do domínio da
+prévia pode perder acesso aos projetos. Usar domínio estável no piloto.
+Na V0.3, incluir as gravações no pacote portátil com manifesto e validar
+tamanho, tipo e caminhos na importação. Nunca publicar tomadas pessoais
+no repositório.</li>
+<li>Carregar kit e arquivos do mesmo domínio. Cache com nomes
+versionados. Na fase offline, instalar service worker apenas depois de
+testar atualização e recuperação. Não ativar nova versão durante a
+reprodução.</li>
+<li>Ambiente de desenvolvimento com Node LTS fixado, arquivo de
+dependências travado e comandos documentados. Em cada alteração, rodar
+instalação limpa, lint, checagem de tipos, testes, build e testes de
+navegador. Criar prévia HTTPS privada quando autorizada. Validar
+manualmente no aparelho antes de promover. Guardar o build anterior e
+testar retorno com dados compatíveis.</li>
+<li>Sem credenciais no cliente e sem envio de áudio por padrão. Para
+sincronização futura, prever conta opcional, acesso por proprietário,
+armazenamento privado, exclusão e cópia em conflito. Medir uso somente
+com consentimento. O piloto pode usar anotações manuais.</li>
+</ul>
+<h2 id="critérios-de-entrega">06 · Critérios de entrega</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Verificação</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Início em celular</td>
+<td>Em teste com cache vazio, medir tempo até a primeira batida. Meta de
+até 3 s a 10 Mbps, kit inicial de até 2 MB.</td>
+</tr>
+<tr class="even">
+<td>Precisão</td>
+<td>Renderizar 120 ciclos a 96 BPM. Duração exata de 300 s sem cauda.
+Comparar eventos com a grade usando impulsos de teste.</td>
+</tr>
+<tr class="odd">
+<td>Uso real</td>
+<td>Tocar por 10 min com oito faixas, editar e mudar BPM. Nenhuma batida
+duplicada ou falha audível. Medir separadamente o atraso do toque.</td>
+</tr>
+<tr class="even">
+<td>Segurança da edição</td>
+<td>Trocar de base, cancelar, desfazer remoção, recarregar e simular
+armazenamento cheio. Nenhuma confirmação falsa de salvamento.</td>
+</tr>
+<tr class="odd">
+<td>Layout</td>
+<td>Testar 320, 360, 390, 768 e 1366 px, zoom, foco, leitor de tela e
+modo paisagem. Verificar Safari no iPhone e Chrome no Android
+reais.</td>
+</tr>
+<tr class="even">
+<td>Exportação</td>
+<td>Abrir WAV em outro programa, comparar entradas e duração. Importar o
+pacote em um perfil limpo e conferir cada faixa.</td>
+</tr>
+<tr class="odd">
+<td>Privacidade</td>
+<td>Confirmar no painel de rede que não há upload de áudio. Recusar
+microfone e continuar editando.</td>
+</tr>
+</tbody>
+</table>
+<p>Automatizar matemática musical, migrações, busca, histórico e
+recuperação. Nos testes de interface, simular o motor para validar
+estados e manter pelo menos um fluxo com áudio real. Não aceitar captura
+de tela como prova de funcionamento sonoro.</p>
+<h2 id="ciclo-de-feedback">07 · Ciclo de feedback</h2>
+<p><strong>Roteiro de 15 minutos.</strong> Deixar que ele execute as
+tarefas sem apontar botões. Quando ele travar, perguntar “Onde você
+esperava encontrar isso?”. Registrar a primeira tentativa antes de
+ajudar.</p>
+<ol type="1">
+<li>“Coloca um samba pra tocar.” Meta de até 10 segundos.</li>
+<li>“Quero ouvir só aquele tique-tique. Agora troca por outro.” Meta de
+até 30 segundos.</li>
+<li>“Deixa esse som mais baixo e tira uma batida. Desfaz a última
+mudança.” Meta de até 45 segundos.</li>
+<li>“Faz uma versão sua, fecha e abre de novo.” Meta de até um
+minuto.</li>
+<li>“O que você continuaria fazendo no BandLab?” Anotar a tarefa exata e
+o motivo.</li>
+</ol>
+<p>Repetir com a mesma tarefa no BandLab se ele topar. Alternar a ordem
+no teste seguinte para reduzir o efeito de prática. As metas são
+hipóteses. Um único músico orienta a personalização, sem comprovar
+facilidade para todos.</p>
+<p><strong>Ficha para cada observação</strong> — Data, versão, aparelho,
+tarefa, frase literal, primeiro toque, tempo, ajuda necessária, impacto,
+proposta, teste de confirmação e resultado.</p>
+<p>Priorizar perda de projeto, som quebrado e bloqueios antes de
+recursos novos. Se ele procurar o tique em Efeitos, incluir o apelido
+também nessa busca. Se perguntar por onde começar, revisar o botão
+principal. Se acertar a tarefa e pedir mais timbres, criar um pacote.
+Mudar uma hipótese por rodada e repetir a tarefa original antes de
+fechar o item.</p>
+<h2 id="instrução-pronta-para-o-agente-de-construção">08 · Instrução
+pronta para o agente de construção</h2>
+<blockquote>
+<p>Leia este plano e inspecione o repositório. Comece pela V0. Registre
+as decisões e as dúvidas que só o músico pode resolver. Se ele ainda não
+estiver disponível, use a grade aberta como hipótese e construa uma
+prova reversível. Implemente primeiro um fluxo que realmente toca,
+edita, para e recupera o padrão. Separe domínio, áudio, interface e
+armazenamento desde o primeiro commit. Use sons de teste identificados
+se faltarem amostras licenciadas. Não declare o timbre aprovado sem
+ouvir com o músico.</p>
+<p>Trabalhe em entregas pequenas. Primeiro faça o motor com dois sons e
+testes de tempo. Depois a tela responsiva com prévia, grade e controles
+por faixa. Em seguida implemente biblioteca, cópias de bases, histórico
+e persistência. Por último execute os testes da V0.1 e documente o
+piloto. Conserve as escolhas reversíveis enquanto aguarda o teste com o
+usuário.</p>
+<p>A cada entrega informe o que funciona, arquivos alterados, como
+executar, testes realizados, limitações reais e próxima hipótese.
+Entregue README, código, testes, manifesto de sons, registro de decisões
+e roteiro de avaliação. Não publique externamente, adicione contas ou
+avance para gravação antes de validar o núcleo. Use o desenho como
+referência visual estática. O comportamento descrito no plano orienta a
+implementação.</p>
+</blockquote>
+</body></html>

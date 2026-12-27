@@ -1,9 +1,10 @@
 node_modules/
 dist/
-.faisca/
 coverage/
+test-results/
+playwright-report/
 *.tsbuildinfo
 *.local
 .vite/
 .DS_Store
-site/
+__pycache__/
